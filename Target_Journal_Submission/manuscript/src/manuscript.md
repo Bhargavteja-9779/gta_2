@@ -108,7 +108,7 @@ which falls from σ² + τ² at k = 0 to the irreducible σ². For raw mean-bias
 
 $$k_f=\frac{\sigma^2}{\tau^2}\,\frac{f}{1-f},\qquad\text{e.g. } k_{0.9}=9\,\sigma^2/\tau^2.$$
 
-Because τ² and σ² come from the source datasets only, both quantities are available *before* the new campaign. We compared the predicted RMSE(k) with the RMSE observed in the few-shot experiments.
+Because τ² and σ² come from the source datasets only, both quantities are available *before* the new campaign. We compared the predicted RMSE(k) with the RMSE observed in the few-shot experiments. Because the formula gives an expectation over the population of new datasets, the observed counterpart is the root of the mean squared RMSE over targets and repeats; we also report the 10th–90th percentiles of the per-target ratio of observed to predicted RMSE.
 
 ## 2.6 Cross-trait offset transfer (RQ4)
 

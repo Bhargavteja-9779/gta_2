@@ -43,6 +43,9 @@ bash scripts/download_data.sh              # ~300 MB
 python -m pytest tests -q                  # 14 tests
 python run_all.py --mode full --resume     # skips experiment steps whose outputs are already in results/
 cd ../manuscript && python build.py        # DOCX (pandoc) + PDF (HTML/MathML printed by Playwright Chromium)
+python build_supplement.py                 # supplementary/Supplementary_Material.docx/.pdf
+python make_cover_letter.py                # manuscript/cover_letter.docx
+python ../code/scripts/make_manifest.py    # FILE_MANIFEST.md
 ```
 `build.py` needs `pandoc`, and `node` with `playwright` (NODE_PATH=/opt/node22/lib/node_modules in the original
 container). It fails loudly if a citation is missing.
@@ -58,3 +61,5 @@ container). It fails loudly if a citation is missing.
 | Tables / figures | `Target_Journal_Submission/tables/`, `Target_Journal_Submission/figures/` |
 | Manuscript sources (Markdown + Jinja `[[ ]]` expressions) | `Target_Journal_Submission/manuscript/src/` |
 | Verified references (Crossref/DataCite) | `Target_Journal_Submission/manuscript/refs/` |
+| Review rounds, claim–evidence audit (auto-generated), citation audit, risk report | `Target_Journal_Submission/REVIEW/` |
+| Post-hoc sensitivity analyses (run inside the `stats` step) | `code/src/statistics/sensitivity.py` |
