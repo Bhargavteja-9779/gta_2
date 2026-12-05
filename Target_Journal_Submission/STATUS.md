@@ -28,6 +28,23 @@
   planning rule on average, not a per-dataset guarantee. The metric was fixed after results were seen; this is logged as
   a deviation.
 
+
+**More preliminary findings** (preview of the within/external/robustness/crosstrait steps; final values come from the tables):
+- **Within-dataset vs transfer.** Median ratio of LODO RMSE to within-dataset CV RMSE: LMA 2.4, Nmass 2.5, Narea 2.2, Vcmax25 1.6.
+- **External (NEON/BNL/TALL).** The GSTI LMA model transfers well (RMSE 0.14–0.32; offsets −0.14 to +0.19).
+  - EB vs none at k=5 is not significant, because offsets are small.
+  - EB beats mean-bias on 16/16 external targets for k=1–3.
+  - EB-offset beats EB-affine on 16/16 at k=1–3, the reverse of the GSTI pattern; the affine prior does not transfer.
+  - The μ prior at k=0 slightly hurts on external data (median +0.024).
+- **NEON paired instruments.** The instrument-only shift (ASD vs PSR on the same leaves) is −0.06 to +0.04 per domain
+  (mean −0.004), versus domain offsets of −0.11 to +0.19. Offsets are mostly biological or sampling, not spectrometer.
+- **RQ4 cross-trait: negative.** LMA labels do not reduce error for Nmass, Narea or Vcmax25 vs no correction. MV-EB is
+  safer than naively copying the LMA offset (significant for Vcmax25), but own-trait labels are far better.
+- **Kennard–Stone selection** is no better than random (slightly worse for Narea at k=5–10).
+- **Label noise (SD 0.10)** leaves EB better than mean-bias and none (significant for LMA).
+- **E9 descriptors.** Spectral (Mahalanobis PC-10) distance correlates with |offset|: Spearman pooled 0.40 (p=0.001),
+  Nmass 0.69, Vcmax25 0.43. Trait-range shift is weaker (0.24). This gives a label-free warning that correction is needed.
+
 **Next steps**
 1. Wait for the full run (or `--resume`). Then:
    - run `python run_all.py --mode full --steps stats,figures`;
