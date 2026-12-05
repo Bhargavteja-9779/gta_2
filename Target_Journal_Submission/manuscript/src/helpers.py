@@ -209,3 +209,38 @@ def ext_label(s):
     import re as _re
     m = _re.match(r"(\w+) \(external: (\w+)\)", s)
     return f"{TL[m.group(1)]} (external: {m.group(2).replace('_', ' ')})" if m else TL.get(s, s)
+
+
+HAS_SENS = "table_sens_holm_all" in T
+
+
+def sens(name, **kw):
+    return _one(T["table_sens_" + name], **kw).iloc[0]
+
+
+def sens_holm_sig(alpha=0.05):
+    q = T["table_sens_holm_all"]
+    return q[q.p_holm_all16 < alpha]
+
+
+def mu0_rel(set_, trait, k, method="eb_offset_mu0"):
+    return float(_one(T["table_sens_mu0_relative"], set=set_, trait=trait, k=k, method=method).rel.iloc[0])
+
+
+def own_sigma(trait, col):
+    return float(_one(T["table_sens_rq3_own_sigma"], trait=trait)[col].iloc[0])
+
+
+def own_sigma_rng(col, fn="min"):
+    return _FN[fn](own_sigma(t, col) for t in TRAITS)
+
+
+def mu0_maxdiff():
+    q = T["table_sens_mu0_relative"]; q = q[(q.set == "GSTI") & (q.k > 0)]
+    p = q.pivot_table(index=["trait", "k"], columns="method", values="rel")
+    return float((p.eb_offset_mu0 - p.eb_offset_replay).abs().max())
+
+
+def extreme_shift_pp(traits=("LMA", "Vcmax25")):
+    q = T["table_sens_extreme_decomposition"]; q = q[q.trait.isin(traits)]
+    return float(100 * (q.offset_share_all - q.offset_share_excl).abs().max())

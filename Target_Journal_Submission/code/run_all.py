@@ -41,7 +41,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["quick", "full"], default="quick")
     ap.add_argument("--config", default=os.path.join(CODE, "config", "default.yaml"))
-    ap.add_argument("--steps", default="all", help="comma list: data,transfer,cnn,within,external,robustness,crosstrait,stats,figures")
+    ap.add_argument("--steps", default="all", help="comma list: data,transfer,cnn,within,external,robustness,crosstrait,stats(+sensitivity),figures")
     ap.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--resume", action="store_true", help="skip experiment steps whose output files already exist")
     a = ap.parse_args()
@@ -88,6 +88,8 @@ def main():
         S.run_all_stats(res, tab, cfg)
         from src.statistics import descriptors as D
         D.run(meta, X, cfg, res, tab)
+        from src.statistics import sensitivity as SE
+        SE.run(cfg, res, tab, quick=quick)
     step("stats", _stats)
 
     def _figs():

@@ -115,6 +115,19 @@ def main():
     if "table_timing_adaptation" in T:
         tm = T["table_timing_adaptation"].groupby(["model", "method"], as_index=False)[["base_fit_seconds", "adapt_seconds_median"]].median()
         sec.append("# Table S10. Computation (RQ6)\n\nMedian wall-clock seconds on a 4-core CPU (LMA, k = 10).\n\n" + md_table(tm, nd=6))
+    if "table_sens_holm_all" in T:
+        sec.append("# Table S11. Post-hoc sensitivity analyses\n\n**(a)** Confirmatory tests with Holm correction across all 16 tests "
+                   "(p_holm: within trait, as planned).\n\n" + md_table(T["table_sens_holm_all"])
+                   + "\n\n**(b)** Targets excluded in the extreme-target analysis (largest |offset| per trait), the resulting decomposition "
+                   "shares and the confirmatory tests without them.\n\n" + md_table(T["table_sens_excluded_targets"]) + "\n\n"
+                   + md_table(T["table_sens_extreme_decomposition"]) + "\n\n" + md_table(T["table_sens_extreme_confirmatory"])
+                   + "\n\n**(c)** EB with prior mean μ = 0 versus the fitted μ̂, replayed with the main experiment's random draws "
+                   "(replay check: maximum absolute difference from the stored EB results "
+                   + ", ".join(f"{r.set} {r.max_abs_diff:.1e}" for _, r in T["table_sens_replay_check"].iterrows()) + ").\n\n"
+                   + md_table(T["table_sens_mu0_relative"].pivot_table(index=["set", "trait", "k"], columns="method", values="rel").reset_index().rename_axis(None, axis=1))
+                   + "\n\n" + md_table(T["table_sens_mu0_tests"][["set", "trait", "k", "n_datasets", "median_diff", "ci95_lo", "ci95_hi", "wins_A", "p_wilcoxon"]])
+                   + "\n\n**(d)** RQ3: percentiles over targets and k of observed/predicted RMSE for EB-offset (PLSR), with the pooled σ̂² "
+                   "and with each target's own within-dataset variance (oracle).\n\n" + md_table(T["table_sens_rq3_own_sigma"]))
     figdir = build.FIG
     sec.append(f"# Figure S1\n\n![**Figure S1.** Few-label correction for ridge, kernel ridge and (if available) CNN base models; "
                f"layout as in Figure 4.]({figdir}/FigureS1_fewshot_other_models.png)")
