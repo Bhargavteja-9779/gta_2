@@ -75,13 +75,14 @@ def decomposition(resid: pd.DataFrame, meta_rows=None) -> pd.DataFrame:
         off = 0.0; slope = 0.0; per = []
         for t, h in g.groupby("target"):
             b = h.resid.mean(); off += len(h) * b ** 2
-            e = h.resid - b
+            e = h.resid - b; sl_t = 0.0
             if len(h) >= 5:
                 z = h.yhat - h.yhat.mean()
                 beta = (z * e).sum() / max((z ** 2).sum(), 1e-12)
-                slope += ((beta * z) ** 2).sum()
-            per.append((t, len(h), b))
-        P = pd.DataFrame(per, columns=["target", "n", "offset"])
+                sl_t = ((beta * z) ** 2).sum(); slope += sl_t
+            mse_t = (h.resid ** 2).sum()
+            per.append((t, len(h), b, len(h) * b ** 2 / mse_t, sl_t / mse_t))
+        P = pd.DataFrame(per, columns=["target", "n", "offset", "off_share_t", "slope_share_t"])
         comp = R.offset_components(g.resid.to_numpy(), g.target.to_numpy())
         # dataset-bootstrap CI for the offset share
         rng = np.random.default_rng(0); tg = g.groupby("target")
@@ -95,7 +96,9 @@ def decomposition(resid: pd.DataFrame, meta_rows=None) -> pd.DataFrame:
                     "offset_share_ci_hi": float(np.percentile(bs, 97.5)), "slope_share": slope / tot, "within_share": 1 - off / tot - slope / tot,
                     "rmse_after_offset_removal": float(np.sqrt((tot - off) / len(g))), "tau2_reml": comp["tau2"], "sigma2_reml": comp["sigma2"],
                     "mu_reml": comp["mu"], "icc": comp["tau2"] / (comp["tau2"] + comp["sigma2"]),
-                    "median_abs_offset": float(P.offset.abs().median()), "max_abs_offset": float(P.offset.abs().max())})
+                    "median_abs_offset": float(P.offset.abs().median()),
+                    "offset_share_unweighted": float(P.off_share_t.mean()), "offset_share_median_target": float(P.off_share_t.median()),
+                    "slope_share_unweighted": float(P.slope_share_t.mean()), "max_abs_offset": float(P.offset.abs().max())})
     return pd.DataFrame(out)
 
 

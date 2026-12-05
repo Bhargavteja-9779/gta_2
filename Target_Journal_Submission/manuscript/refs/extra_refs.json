@@ -1,0 +1,34 @@
+{
+ "10.21232/9831-rq60": {
+  "verified_by": "DataCite API",
+  "harvard": "Wang, Z. (2019). Fresh leaf spectra to estimate LMA over NEON domains in eastern United States [Data set]. Ecological Spectral Information System (EcoSIS). doi: 10.21232/9831-rq60"
+ },
+ "10.21232/C2GM2Z": {
+  "verified_by": "DataCite API",
+  "harvard": "Ely, K. S., Serbin, S. P., Lieberman-Cribbin, W., and Rogers, A. (2018). Leaf spectra, structural and biochemical leaf traits of eight crop species [Data set]. Ecological Spectral Information System (EcoSIS). doi: 10.21232/C2GM2Z"
+ },
+ "10.21232/kRB5Gjgi": {
+  "verified_by": "DataCite API",
+  "harvard": "Kamoske, A. G., Dahlin, K. M., Serbin, S. P., and Stark, S. C. (2020). 2018 Talladega National Forest: leaf level reflectance spectra and foliar traits [Data set]. Ecological Spectral Information System (EcoSIS). doi: 10.21232/kRB5Gjgi"
+ },
+ "10.1111/nph.16711": {
+  "verified_by": "Crossref API",
+  "harvard": "Wang, Z., Chlus, A., Geygan, R., Ye, Z., Zheng, T., Singh, A., et al. (2020). Foliar functional traits from imaging spectroscopy across biomes in eastern North America. New Phytol. 228, 494-511. doi: 10.1111/nph.16711"
+ },
+ "10.2466/11.IT.3.1": {
+  "verified_by": "Crossref API",
+  "harvard": "Kerby, D. S. (2014). The simple difference formula: an approach to teaching nonparametric correlation. Compr. Psychol. 3, 11.IT.3.1. doi: 10.2466/11.IT.3.1"
+ },
+ "Holm1979": {
+  "verified_by": "bibliographic record (JSTOR 4615733; no DOI registered)",
+  "harvard": "Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scand. J. Stat. 6, 65-70."
+ },
+ "WilliamsSeeger2001": {
+  "verified_by": "bibliographic record (NeurIPS proceedings; no DOI)",
+  "harvard": "Williams, C. K. I., and Seeger, M. (2001). \"Using the Nyström method to speed up kernel machines,\" in Advances in Neural Information Processing Systems 13, eds. T. Leen, T. Dietterich, and V. Tresp (Cambridge, MA: MIT Press), 682-688."
+ },
+ "LoshchilovHutter2019": {
+  "verified_by": "DataCite arXiv record 1711.05101",
+  "harvard": "Loshchilov, I., and Hutter, F. (2019). \"Decoupled weight decay regularization,\" in International Conference on Learning Representations (ICLR 2019). doi: 10.48550/arXiv.1711.05101"
+ }
+}
