@@ -1,5 +1,5 @@
 ---
-title: "How many leaves does a transferred spectra–trait model need? Dataset offsets dominate cross-dataset error, and empirical-Bayes shrinkage corrects them from a few labels"
+title: "How many leaves does a transferred leaf spectra–trait model need? Empirical-Bayes offset correction from a few labelled samples"
 ---
 
 **Running title:** Few-label recalibration of leaf spectra models

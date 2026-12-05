@@ -138,3 +138,41 @@ def dec_rng(col, models=("PLSR",), fn="min"):
 
 def rel_rng(method, k, fn="min", model="PLSR"):
     return _FN[fn](rel(t, method, k, model) for t in TRAITS)
+
+
+SCALARS["N_EXT_TARGETS"] = str(len(ext_lodo("LMA"))) if "table_external_lodo" in T else "NA"
+
+
+def _cnn_ft_sentence():
+    if not HAS_CNN:
+        return ""
+    r = lambda t, m, k: rel(t, m, k, "CNN")
+    return ("For the CNN, fine-tuning the output head on the k labelled leaves was less accurate than EB-offset "
+            if r("LMA", "finetune", 5) > r("LMA", "eb_offset", 5) else
+            "For the CNN, fine-tuning the output head on the k labelled leaves was at least as accurate as EB-offset ") + (
+        f"at k = 5 for LMA (mean relative RMSE {r('LMA', 'finetune', 5):.2f} vs {r('LMA', 'eb_offset', 5):.2f}); "
+        f"at k = 20 the values were {r('LMA', 'finetune', 20):.2f} vs {r('LMA', 'eb_offset', 20):.2f} "
+        f"(N~mass~ {r('Nmass', 'finetune', 20):.2f} vs {r('Nmass', 'eb_offset', 20):.2f}; "
+        f"V~cmax,25~ {r('Vcmax25', 'finetune', 20):.2f} vs {r('Vcmax25', 'eb_offset', 20):.2f}).")
+
+
+CNN_FT_SENTENCE = _cnn_ft_sentence()
+
+
+def best_method(trait, k, methods=("eb_offset", "eb_affine", "spiking", "target_only", "mean_bias"), model="PLSR"):
+    q = T["table_rq2_relative"]
+    q = q[(q.trait == trait) & (q.k == k) & (q.model == model) & (q.prep == "none") & q.method.isin(methods)]
+    return q.sort_values("mean_rel").method.iloc[0]
+
+
+def ratio_rng(fn="min"):
+    return _FN[fn](wvl(t, "ratio_lodo_within") for t in TRAITS)
+
+
+def gain_rng(method, k, fn="min", model="PLSR"):
+    return _FN[fn](gain(t, method, k, model) for t in TRAITS)
+
+
+def cal_rng(method="eb_offset", model="PLSR"):
+    """Largest absolute relative difference (RMS observed vs predicted) across traits."""
+    return max(abs(cal(t, method, model).rms_mean_rel_diff) for t in TRAITS)
