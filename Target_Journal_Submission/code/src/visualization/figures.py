@@ -242,7 +242,7 @@ def fig_external(figdir, tab, res):
             _logrel(axs[i])
         _panel(axs[i], i)
     h, l = axs[0].get_legend_handles_labels()
-    axs[0].legend(h, l, fontsize=6, loc="upper right")
+    fig.legend(h, l, ncol=5, loc="lower center", bbox_to_anchor=(0.36, -0.02), fontsize=6)
     ax = axs[2]
     q = inst[(inst.model == "PLSR") & (inst.domain != "ALL")].sort_values("domain")
     x = np.arange(len(q))
@@ -252,8 +252,8 @@ def fig_external(figdir, tab, res):
         ax.plot([xi - 0.12, xi + 0.12], [a, b], color=TEXT2, lw=0.8)
     ax.axhline(0, color=TEXT2, lw=0.8); ax.set_xticks(x); ax.set_xticklabels(q.domain, fontsize=6.5)
     ax.set_ylabel("Mean residual (log units)"); ax.set_title("NEON: same leaves, two spectrometers", loc="left")
-    ax.legend(fontsize=6, loc="best"); _panel(ax, 2)
-    fig.tight_layout(); _save(fig, figdir, "Figure6_external_instrument")
+    ax.legend(fontsize=6, loc="center left", bbox_to_anchor=(0.0, 0.62)); _panel(ax, 2)
+    fig.tight_layout(rect=(0, 0.07, 1, 1)); _save(fig, figdir, "Figure6_external_instrument")
 
 
 # ----------------------------------------------------------------------------- Fig 7 robustness
