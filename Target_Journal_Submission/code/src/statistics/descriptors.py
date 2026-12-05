@@ -70,7 +70,30 @@ def descriptor_tests(d):
     return pd.DataFrame(out)
 
 
+def data_summary(meta, cfg):
+    m2 = meta.copy(); m2["Spectrometer"] = _norm_instrument(m2["Spectrometer"].fillna(m2["instrument"]))
+    rows = []
+    for trait in ("LMA", "Nmass", "Narea", "Vcmax25"):
+        s = m2[L.eligible(m2, trait, cfg)]; vc = s.dataset.value_counts()
+        rows.append({"trait": trait, "n_samples": len(s), "n_datasets": len(vc),
+                     "n_targets": int((vc >= cfg["eligibility"]["min_target_n"]).sum()),
+                     "n_species": s.species.nunique(), "n_spectrometers": s.Spectrometer.nunique(),
+                     "min": float(s[trait].min()), "median": float(s[trait].median()), "max": float(s[trait].max()),
+                     "dataset_n_min": int(vc.min()), "dataset_n_max": int(vc.max())})
+    ext = m2[m2.database == "EcoSIS"]
+    for d, g in ext.groupby("dataset"):
+        for trait in ("LMA", "Nmass", "Narea"):
+            n = int(g[trait].notna().sum())
+            if n:
+                rows.append({"trait": f"{trait} (external: {d})", "n_samples": n, "n_datasets": 1, "n_targets": None,
+                             "n_species": g.loc[g[trait].notna(), "species"].nunique(), "n_spectrometers": g.Spectrometer.nunique(),
+                             "min": float(g[trait].min()), "median": float(g[trait].median()), "max": float(g[trait].max()),
+                             "dataset_n_min": n, "dataset_n_max": n})
+    return pd.DataFrame(rows)
+
+
 def run(meta, X, cfg, res, tab):
+    data_summary(meta, cfg).to_csv(os.path.join(tab, "table_data_summary.csv"), index=False)
     p = os.path.join(tab, "table_lodo_info.csv")
     if not os.path.exists(p):
         return

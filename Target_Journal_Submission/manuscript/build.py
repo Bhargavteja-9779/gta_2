@@ -136,6 +136,7 @@ def namespace():
     for f in os.listdir(TAB):
         if f.endswith(".csv") and os.path.getsize(os.path.join(TAB, f)) > 2:
             ns["T"][f[:-4]] = pd.read_csv(os.path.join(TAB, f))
+    ns["ROOT_DIR"] = ROOT
     ns["audit"] = json.load(open(os.path.join(RES, "data_audit.json")))
     ns["f2"] = lambda x: f"{x:.2f}"; ns["f3"] = lambda x: f"{x:.3f}"; ns["f1"] = lambda x: f"{x:.1f}"
     ns["pct"] = lambda x: f"{100 * x:.0f}%"
