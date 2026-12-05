@@ -1,0 +1,14 @@
+3a1d4cb3d37155b321630992c68a41690b4c20ae4b57f23310f62bdc37c49eff  data/raw/gsti_database/Database_p1.csv
+b2e4011fde9bee03d3085b2011f1cd2bf2f214e851bfd9d382e1a3a5db779842  data/raw/gsti_database/Database_p2.csv
+9744706b75073005e7ba44c02554865548fa3967f85b914fd8c29a76eb4b98fc  data/raw/gsti_database/Database_p3.csv
+e396097429d9733c731d0bed47358dfde2333be0079a26fdd134edb2de400b40  data/raw/ecosis/2018-talladega-national-forest--leaf-level-reflectance-spectra-and-foliar-traits/tall_2018_ecosis_spectra.csv
+9341e3003f352e01019d2bf9db8757ff2e0cf602848f36866c77d41186fd0764  data/raw/ecosis/2018-talladega-national-forest--leaf-level-reflectance-spectra-and-foliar-traits/tall_2018_ecosis_spectra_metadata_v2.csv
+98d603d32feb94fea8f9f3cf4926eb650c80e89d6abe0d8096e769521aa539fc  data/raw/ecosis/fresh-leaf-spectra-to-estimate-lma-over-neon-domains-in-eastern-united-states/neon2017_asd_lma.csv
+1263faf9a1c393ec221491ae9e62d17f5d1c7dfc27aca9c2df668799c33f9b49  data/raw/ecosis/fresh-leaf-spectra-to-estimate-lma-over-neon-domains-in-eastern-united-states/neon2017_asd_metadata.csv
+a0b77aba05ad06233454f0e1ef019dd398b839fe728df0eaa2f69ca3681c5dd5  data/raw/ecosis/fresh-leaf-spectra-to-estimate-lma-over-neon-domains-in-eastern-united-states/neon2017_asd_spectra.csv
+15303bd18e868acc43cb92518bc3277817615bb59063568f8fada345eed5ae07  data/raw/ecosis/fresh-leaf-spectra-to-estimate-lma-over-neon-domains-in-eastern-united-states/neon2017_psr_lma.csv
+b04e608e6edd67ec2d09d93a4ba4d58ff14ba72bd08730bc8943843954d03e83  data/raw/ecosis/fresh-leaf-spectra-to-estimate-lma-over-neon-domains-in-eastern-united-states/neon2017_psr_metadata.csv
+eeb8dafd6746b7189fcf22f3dc65d0a2fb13a295330877f963d07c56cdd13c49  data/raw/ecosis/fresh-leaf-spectra-to-estimate-lma-over-neon-domains-in-eastern-united-states/neon2017_psr_spectra.csv
+0b5dda36062bc62e4fedf6977082a74d86a9598aafde0e7cdd8397d45c4228cf  data/raw/ecosis/leaf-spectra--structural-and-biochemical-leaf-traits-of-eight-crop-species/bnl_2015glasshouse_leaf_traits.csv
+40f54717b1ccb7916f68c85714e873dc922657d0a562a29dc8e290e66fe33c26  data/raw/ecosis/leaf-spectra--structural-and-biochemical-leaf-traits-of-eight-crop-species/bnl_2015glasshouse_metadata.csv
+e6b0489efa91b461b20602b44c0b4ace62218afd53a980c523bdef13f7704c3c  data/raw/ecosis/leaf-spectra--structural-and-biochemical-leaf-traits-of-eight-crop-species/bnl_2015glasshouse_svc_averaged_interpolated_spectra.csv

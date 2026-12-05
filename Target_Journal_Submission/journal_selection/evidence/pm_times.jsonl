@@ -1,0 +1,57 @@
+{"journal": "Brief Bioinform", "n_ids": 300, "n": 299, "median": 123, "q25": 90, "q75": 175, "frac_le72": 0.12}
+{"journal": "Bioinformatics", "n_ids": 300, "n": 300, "median": 157.5, "q25": 129, "q75": 203, "frac_le72": 0.01}
+{"journal": "Gigascience", "n_ids": 216, "n": 209, "median": 182, "q25": 130, "q75": 238, "frac_le72": 0.1}
+{"journal": "J Am Med Inform Assoc", "n_ids": 300, "n": 293, "median": 121, "q25": 85, "q75": 159, "frac_le72": 0.17}
+{"journal": "Comput Biol Med", "n_ids": 300, "n": 279, "median": 115, "q25": 73, "q75": 185, "frac_le72": 0.24}
+{"journal": "J Biomed Inform", "n_ids": 255, "n": 255, "median": 148, "q25": 113, "q75": 187, "frac_le72": 0.03}
+{"journal": "IEEE J Biomed Health Inform", "n_ids": 300, "n": 0}
+{"journal": "Artif Intell Med", "n_ids": 266, "n": 266, "median": 274.5, "q25": 161, "q75": 374, "frac_le72": 0.01}
+{"journal": "Comput Methods Programs Biomed", "n_ids": 300, "n": 300, "median": 191.5, "q25": 134, "q75": 247, "frac_le72": 0.03}
+{"journal": "Neural Netw", "n_ids": 300, "n": 300, "median": 220.0, "q25": 162, "q75": 284, "frac_le72": 0.01}
+{"journal": "IEEE Trans Neural Netw Learn Syst", "n_ids": 300, "n": 0}
+{"journal": "Front Plant Sci", "n_ids": 300, "n": 300, "median": 57.0, "q25": 39, "q75": 77, "frac_le72": 0.7}
+{"journal": "Front Public Health", "n_ids": 300, "n": 300, "median": 69.0, "q25": 48, "q75": 99, "frac_le72": 0.53}
+{"journal": "Front Med (Lausanne)", "n_ids": 300, "n": 300, "median": 66.0, "q25": 45, "q75": 97, "frac_le72": 0.56}
+{"journal": "Front Neurosci", "n_ids": 300, "n": 300, "median": 62.5, "q25": 43, "q75": 87, "frac_le72": 0.58}
+{"journal": "Front Bioeng Biotechnol", "n_ids": 300, "n": 300, "median": 63.5, "q25": 43, "q75": 91, "frac_le72": 0.59}
+{"journal": "Front Artif Intell", "n_ids": 300, "n": 300, "median": 77.0, "q25": 57, "q75": 105, "frac_le72": 0.46}
+{"journal": "Front Microbiol", "n_ids": 300, "n": 300, "median": 58.0, "q25": 41, "q75": 83, "frac_le72": 0.66}
+{"journal": "Front Genet", "n_ids": 300, "n": 300, "median": 68.0, "q25": 48, "q75": 106, "frac_le72": 0.53}
+{"journal": "Front Immunol", "n_ids": 300, "n": 300, "median": 59.0, "q25": 42, "q75": 88, "frac_le72": 0.64}
+{"journal": "Front Oncol", "n_ids": 300, "n": 300, "median": 71.0, "q25": 47, "q75": 109, "frac_le72": 0.52}
+{"journal": "Front Endocrinol (Lausanne)", "n_ids": 300, "n": 300, "median": 57.0, "q25": 41, "q75": 81, "frac_le72": 0.69}
+{"journal": "Front Cell Infect Microbiol", "n_ids": 300, "n": 300, "median": 67.0, "q25": 46, "q75": 94, "frac_le72": 0.57}
+{"journal": "Front Pharmacol", "n_ids": 300, "n": 300, "median": 66.5, "q25": 45, "q75": 95, "frac_le72": 0.58}
+{"journal": "NPJ Digit Med", "n_ids": 300, "n": 300, "median": 200.0, "q25": 145, "q75": 268, "frac_le72": 0.03}
+{"journal": "Patterns (N Y)", "n_ids": 165, "n": 128, "median": 167.0, "q25": 125, "q75": 208, "frac_le72": 0.02}
+{"journal": "Sci Rep", "n_ids": 300, "n": 288, "median": 135.0, "q25": 88, "q75": 194, "frac_le72": 0.14}
+{"journal": "Med Image Anal", "n_ids": 300, "n": 299, "median": 231, "q25": 170, "q75": 312, "frac_le72": 0.0}
+{"journal": "IEEE Trans Med Imaging", "n_ids": 300, "n": 0}
+{"journal": "Physiol Meas", "n_ids": 260, "n": 249, "median": 127, "q25": 99, "q75": 171, "frac_le72": 0.1}
+{"journal": "Comput Struct Biotechnol J", "n_ids": 300, "n": 300, "median": 92.5, "q25": 65, "q75": 120, "frac_le72": 0.32}
+{"journal": "Brief Funct Genomics", "n_ids": 29, "n": 27, "median": 143, "q25": 107, "q75": 210, "frac_le72": 0.15}
+{"journal": "Database (Oxford)", "n_ids": 120, "n": 120, "median": 167.5, "q25": 125, "q75": 225, "frac_le72": 0.03}
+{"journal": "NAR Genom Bioinform", "n_ids": 287, "n": 283, "median": 152, "q25": 114, "q75": 200, "frac_le72": 0.07}
+{"journal": "Nucleic Acids Res", "n_ids": 300, "n": 298, "median": 60.5, "q25": 39, "q75": 158, "frac_le72": 0.56}
+{"journal": "Bioinform Adv", "n_ids": 300, "n": 300, "median": 130.5, "q25": 99, "q75": 164, "frac_le72": 0.11}
+{"journal": "PLoS Comput Biol", "n_ids": 300, "n": 275, "median": 196, "q25": 147, "q75": 270, "frac_le72": 0.0}
+{"journal": "Front Cardiovasc Med", "n_ids": 300, "n": 300, "median": 83.5, "q25": 55, "q75": 124, "frac_le72": 0.39}
+{"journal": "Front Aging Neurosci", "n_ids": 300, "n": 300, "median": 79.0, "q25": 50, "q75": 113, "frac_le72": 0.46}
+{"journal": "Front Neurol", "n_ids": 300, "n": 300, "median": 79.0, "q25": 56, "q75": 120, "frac_le72": 0.43}
+{"journal": "Front Psychiatry", "n_ids": 300, "n": 300, "median": 70.0, "q25": 49, "q75": 108, "frac_le72": 0.51}
+{"journal": "Digit Health", "n_ids": 300, "n": 300, "median": 160.0, "q25": 119, "q75": 199, "frac_le72": 0.03}
+{"journal": "JMIR Med Inform", "n_ids": 300, "n": 298, "median": 193.0, "q25": 143, "q75": 243, "frac_le72": 0.08}
+{"journal": "J Med Internet Res", "n_ids": 300, "n": 298, "median": 147.0, "q25": 98, "q75": 205, "frac_le72": 0.15}
+{"journal": "Front Digit Health", "n_ids": 300, "n": 300, "median": 72.0, "q25": 50, "q75": 111, "frac_le72": 0.5}
+{"journal": "BMC Bioinformatics", "n_ids": 300, "n": 300, "median": 150.0, "q25": 102, "q75": 222, "frac_le72": 0.1}
+{"journal": "BMC Med Inform Decis Mak", "n_ids": 300, "n": 299, "median": 177, "q25": 106, "q75": 324, "frac_le72": 0.11}
+{"journal": "Plant Methods", "n_ids": 187, "n": 187, "median": 98, "q25": 72, "q75": 147, "frac_le72": 0.26}
+{"journal": "Plant Phenomics", "n_ids": 232, "n": 232, "median": 145.0, "q25": 108, "q75": 180, "frac_le72": 0.06}
+{"journal": "J Exp Bot", "n_ids": 300, "n": 288, "median": 125.0, "q25": 91, "q75": 164, "frac_le72": 0.14}
+{"journal": "New Phytol", "n_ids": 300, "n": 270, "median": 111.0, "q25": 74, "q75": 151, "frac_le72": 0.24}
+{"journal": "Plant J", "n_ids": 300, "n": 290, "median": 160.0, "q25": 113, "q75": 210, "frac_le72": 0.08}
+{"journal": "Plant Cell Environ", "n_ids": 300, "n": 299, "median": 137, "q25": 102, "q75": 181, "frac_le72": 0.07}
+{"journal": "Tree Physiol", "n_ids": 278, "n": 278, "median": 154.5, "q25": 111, "q75": 204, "frac_le72": 0.09}
+{"journal": "Ann Bot", "n_ids": 300, "n": 292, "median": 144.5, "q25": 111, "q75": 200, "frac_le72": 0.08}
+null
+{"journal": "Ecol Inform", "n_ids": 4, "n": 3, "median": 132, "q25": 96, "q75": 132, "frac_le72": 0.0}

@@ -1,0 +1,25 @@
+# Pre-registered configuration (frozen 2026-12-05, before main experiments; see docs/preregistration.md)
+seed: 20261205
+grid: {start: 400, stop: 2400, step: 10}        # nm, inclusive -> 201 bands
+traits: [LMA, Nmass, Narea, Vcmax25]          # all modelled on natural-log scale
+eligibility:
+  pairing: [Same]
+  probes: [Leaf clip, Integrating sphere]
+  exclude_datasets_for_traits:
+    Coast_et_al_2019: [Nmass, Narea]          # Narea != Nmass*LMA (ratio 0.34-16.9); unit/tissue inconsistency
+  min_value: {Vcmax25: 1.0}
+  min_source_n: 10                            # a dataset must have >= this many samples to act as a source
+  min_target_n: 40                            # a dataset must have >= this many samples to act as a target
+few_shot:
+  k_grid: [0, 1, 2, 3, 5, 8, 10, 15, 20]
+  label_pool: 20                              # first 20 of each permutation form the label pool; the rest is the fixed evaluation set
+  repeats: 30                                 # random permutations per target (seeds derived from `seed`)
+models:
+  plsr: {max_comp: 25, inner_cv: group}       # n comps chosen by leave-one-source-dataset-out RMSE
+  ridge: {alphas: [1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0]}
+  krr: {gammas: [0.1, 0.3, 1.0, 3.0], alphas: [1.0e-3, 1.0e-2, 1.0e-1]}
+  cnn: {epochs: 150, lr: 1.0e-3, batch: 128, seeds: [0, 1, 2]}
+recalibration:
+  spiking_weight: 10                          # extra-weighted spiking (Wijewardane et al. 2023), pre-set
+  slope_bias_min_k: 3
+  target_only_min_k: 8

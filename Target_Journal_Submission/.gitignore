@@ -1,0 +1,5 @@
+code/data/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+code/data/processed/

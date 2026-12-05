@@ -1,0 +1,72 @@
+== step data finished in 0.5 s
+[main] LMA PLSR done (3 targets)
+[main] LMA Ridge done (3 targets)
+[main] LMA KRR done (3 targets)
+[main] Nmass PLSR done (3 targets)
+[main] Nmass Ridge done (3 targets)
+[main] Nmass KRR done (3 targets)
+[main] Narea PLSR done (3 targets)
+[main] Narea Ridge done (3 targets)
+[main] Narea KRR done (3 targets)
+[main] Vcmax25 PLSR done (3 targets)
+[main] Vcmax25 Ridge done (3 targets)
+[main] Vcmax25 KRR done (3 targets)
+== step transfer finished in 119.9 s
+[cnn] LMA seed 0 done
+[cnn] Nmass seed 0 done
+[cnn] Narea seed 0 done
+[cnn] Vcmax25 seed 0 done
+== step cnn finished in 7.2 s
+== step within finished in 0.6 s
+[external] LMA done
+[external] Nmass done
+[external] Narea done
+== step external finished in 5.4 s
+[prep_snv] LMA PLSR done (3 targets)
+[prep_snv] Nmass PLSR done (3 targets)
+[prep_snv] Narea PLSR done (3 targets)
+[prep_snv] Vcmax25 PLSR done (3 targets)
+[prep_sg1] LMA PLSR done (3 targets)
+[prep_sg1] Nmass PLSR done (3 targets)
+[prep_sg1] Narea PLSR done (3 targets)
+[prep_sg1] Vcmax25 PLSR done (3 targets)
+[robustness] LMA done
+[robustness] Nmass done
+[robustness] Narea done
+[robustness] Vcmax25 done
+== step robustness finished in 25.5 s
+== step crosstrait finished in 0.0 s
+Traceback (most recent call last):
+  File "/home/user/gta_2/Target_Journal_Submission/code/run_all.py", line 81, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/gta_2/Target_Journal_Submission/code/run_all.py", line 69, in main
+    step("stats", _stats)
+    ~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/gta_2/Target_Journal_Submission/code/run_all.py", line 55, in step
+    s = time.time(); fn(); timings[name] = round(time.time() - s, 1)
+                     ~~^^
+  File "/home/user/gta_2/Target_Journal_Submission/code/run_all.py", line 68, in _stats
+    S.run_all_stats(res, tab, cfg)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/user/gta_2/Target_Journal_Submission/code/src/statistics/analysis.py", line 203, in run_all_stats
+    fs = pd.concat([d for d in [_read(res, "fewshot_main.csv.gz"), _read(res, "fewshot_cnn.csv.gz"),
+                                                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/gta_2/Target_Journal_Submission/code/src/statistics/analysis.py", line 21, in _read
+    return pd.read_csv(p, low_memory=False)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 873, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 300, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 1645, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 1922, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 95, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "pandas/_libs/parsers.pyx", line 575, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file

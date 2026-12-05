@@ -1,0 +1,17 @@
+{
+  "near_duplicate_rows_rms_lt_0.001": 16,
+  "near_duplicate_pairs_by_dataset": {
+    "Coast_et_al_2019 | Coast_et_al_2019": 4,
+    "Cui_et_al_2025 | Cui_et_al_2025": 2,
+    "NEON2017_ASD | NEON2017_ASD": 4,
+    "NEON2017_PSR | NEON2017_PSR": 2,
+    "Ting_et_al_2023 | Ting_et_al_2023": 2,
+    "Vijayakumar_et_al_2025 | Vijayakumar_et_al_2025": 2
+  },
+  "neon_shared_ids": 2860,
+  "neon_lma_identical_frac": 1.0,
+  "duplicated_sample_ids_within_dataset": 0,
+  "N_coherence_datasets_with_ratio_outside_0.98_1.02": [
+    "Coast_et_al_2019"
+  ]
+}
