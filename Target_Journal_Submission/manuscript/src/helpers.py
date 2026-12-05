@@ -176,3 +176,31 @@ def gain_rng(method, k, fn="min", model="PLSR"):
 def cal_rng(method="eb_offset", model="PLSR"):
     """Largest absolute relative difference (RMS observed vs predicted) across traits."""
     return max(abs(cal(t, method, model).rms_mean_rel_diff) for t in TRAITS)
+
+
+CMP_LABEL = {"eb_offset vs none": "EB-offset vs no correction", "eb_offset vs mean_bias": "EB-offset vs mean bias",
+             "eb_offset vs spiking": "EB-offset vs spiking (×10)"}
+
+
+def tab_rows(name, **kw):
+    q = T[name]
+    for k, v in kw.items():
+        q = q[q[k].isin(v) if isinstance(v, (list, tuple)) else q[k] == v]
+    return [r for _, r in q.iterrows()]
+
+
+def ss_rows():
+    q = T["table_rq3_sample_size"].groupby(["trait", "model"], as_index=False)[["tau2", "sigma2", "k_50pct", "k_80pct", "k_90pct"]].mean()
+    order = {m: i for i, m in enumerate(["PLSR", "Ridge", "KRR", "CNN"])}
+    q = q.assign(_t=q.trait.map({t: i for i, t in enumerate(TRAITS)}), _m=q.model.map(order)).sort_values(["_t", "_m"])
+    return [r for _, r in q.iterrows()]
+
+
+def g3(x):
+    return f"{x:.3g}" if abs(x) < 10 else f"{x:.0f}"
+
+
+def ext_label(s):
+    import re as _re
+    m = _re.match(r"(\w+) \(external: (\w+)\)", s)
+    return f"{TL[m.group(1)]} (external: {m.group(2).replace('_', ' ')})" if m else TL.get(s, s)

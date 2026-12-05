@@ -305,6 +305,10 @@ def run_all_stats(res: str, tab: str, cfg: dict) -> None:
         rt = pd.DataFrame(rows); rt.to_csv(os.path.join(tab, "table_robustness_tests.csv"), index=False)
         S["robustness"] = rt.to_dict("records")
     # ---------------- E8 computational
+    tad = _read(res, "timing_adaptation.csv")
+    if tad is not None:
+        tad.to_csv(os.path.join(tab, "table_timing_adaptation.csv"), index=False)
+        S["timing_adaptation"] = tad.to_dict("records")
     tim = info.groupby("model").fit_seconds.describe()[["count", "mean", "50%", "max"]]
     tim.to_csv(os.path.join(tab, "table_compute_fit_seconds.csv"))
     S["compute_fit_seconds"] = tim.to_dict("index")
