@@ -65,3 +65,76 @@ SCALARS = {
     "N_NEAR_DUP": str(audit["near_duplicate_rows_rms_lt_0.001"]),
     "NEON_PAIRS": f"{audit['neon_shared_ids']:,}",
 }
+
+
+HAS_CNN = "CNN" in set(T["table_rq1_decomposition"].model)
+
+
+def ext_rel(method, k, trait="LMA", model="PLSR"):
+    return float(_one(T["table_external_relative"], trait=trait, method=method, k=k, model=model, prep="none").mean_rel.iloc[0])
+
+
+def extt(trait, comparison, k, model="PLSR"):
+    return _one(T["table_external_tests"], trait=trait, comparison=comparison, k=k, model=model, prep="none").iloc[0]
+
+
+def ext_lodo(trait, model="PLSR"):
+    return _one(T["table_external_lodo"], trait=trait, model=model)
+
+
+def inst(domain, col, model="PLSR"):
+    return float(_one(T["table_instrument_pairing"], domain=domain, model=model)[col].iloc[0])
+
+
+def inst_all(col, model="PLSR"):
+    q = T["table_instrument_pairing"]; q = q[(q.model == model) & (q.domain != "ALL")]
+    return q[col]
+
+
+def ctt(trait, comparison, k):
+    return _one(T["table_rq4_crosstrait_tests"], trait=trait, comparison=comparison, k=k).iloc[0]
+
+
+def robt(exp, trait, k, comparison, method="eb_offset"):
+    return _one(T["table_robustness_tests"], exp=exp, trait=trait, k=k, comparison=comparison, method=method).iloc[0]
+
+
+def desct(trait, descriptor):
+    return _one(T["table_error_descriptor_tests"], trait=trait, descriptor=descriptor).iloc[0]
+
+
+def wvl(trait, col, stat="median"):
+    q = T["table_rq1_within_vs_lodo"]; q = q[q.trait == trait][col]
+    return float(getattr(q, stat)())
+
+
+def timing(model, method, col="adapt_seconds_median"):
+    return float(_one(T["table_timing_adaptation"], model=model, method=method)[col].iloc[0])
+
+
+def fitsec(model, col="50%"):
+    return float(_one(T["table_compute_fit_seconds"], model=model)[col].iloc[0])
+
+
+def n_sig(table_rows, alpha=0.05, col="p_holm"):
+    return int(sum(r[col] < alpha for r in table_rows))
+
+
+def f0(x):
+    return f"{x:.0f}"
+
+
+def ct_corr(trait):
+    q = T["table_rq4_crosstrait_per_dataset"]
+    return float(q[q.trait == trait].groupby("target").corr_TAB.first().median())
+
+
+_FN = {"min": min, "max": max}
+
+
+def dec_rng(col, models=("PLSR",), fn="min"):
+    return _FN[fn](dec(t, m, col) for t in TRAITS for m in models)
+
+
+def rel_rng(method, k, fn="min", model="PLSR"):
+    return _FN[fn](rel(t, method, k, model) for t in TRAITS)

@@ -22,6 +22,8 @@ ROOT = os.path.dirname(HERE)
 SRC = os.path.join(HERE, "src")
 _Q = os.environ.get("MS_MODE") == "quick"
 RES, TAB, FIG = (os.path.join(ROOT, d, "quick") if _Q else os.path.join(ROOT, d) for d in ("results", "tables", "figures"))
+if os.environ.get("MS_PREVIEW"):  # development only: render against a scratch results/tables directory
+    RES, TAB = os.path.join(os.environ["MS_PREVIEW"], "res"), os.path.join(os.environ["MS_PREVIEW"], "tab")
 
 ABBR = {
     "Earth System Science Data": "Earth Syst. Sci. Data", "Journal of Experimental Botany": "J. Exp. Bot.",
