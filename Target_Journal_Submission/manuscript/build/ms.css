@@ -1,7 +1,0 @@
-
-body { font-family: 'Times New Roman', 'Liberation Serif', serif; font-size: 12pt; line-height: 1.6; max-width: 170mm; margin: auto; }
-h1 { font-size: 15pt; margin-top: 1.4em; } h2 { font-size: 13pt; } h1.title { font-size: 17pt; text-align: center; }
-table { border-collapse: collapse; font-size: 9pt; margin: 0.6em 0; line-height: 1.25; }
-th, td { border-top: 0.5pt solid #444; border-bottom: 0.5pt solid #444; padding: 2px 5px; text-align: left; }
-figure { margin: 1em 0; page-break-inside: avoid; } img { max-width: 100%; }
-figcaption { font-size: 10.5pt; } math[display=block] { margin: 0.6em 0; }
