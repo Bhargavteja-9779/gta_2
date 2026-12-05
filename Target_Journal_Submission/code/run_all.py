@@ -77,6 +77,8 @@ def main():
     def _stats():
         from src.statistics import analysis as S
         S.run_all_stats(res, tab, cfg)
+        from src.statistics import descriptors as D
+        D.run(meta, X, cfg, res, tab)
     step("stats", _stats)
 
     def _figs():

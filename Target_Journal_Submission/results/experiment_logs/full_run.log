@@ -1,3 +1,7 @@
 == step data finished in 0.7 s
 [main] LMA PLSR done (15 targets)
 [main] LMA Ridge done (15 targets)
+[main] LMA KRR done (15 targets)
+[main] Nmass PLSR done (14 targets)
+[main] Nmass Ridge done (14 targets)
+[main] Nmass KRR done (14 targets)
