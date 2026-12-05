@@ -105,7 +105,7 @@ def decomposition(resid: pd.DataFrame, meta_rows=None) -> pd.DataFrame:
 # ----------------------------------------------------------------------------- RQ2 few-shot
 def per_dataset(fs: pd.DataFrame) -> pd.DataFrame:
     keys = [c for c in ["trait", "model", "prep", "seed", "target", "k", "method"] if c in fs.columns]
-    return fs.groupby(keys, as_index=False).agg(rmse_log=("rmse_log", "mean"), bias_log=("bias_log", "mean"),
+    return fs.groupby(keys, as_index=False).agg(rmse_log=("rmse_log", "mean"), mse_log=("rmse_log", lambda x: float(np.mean(np.asarray(x) ** 2))), bias_log=("bias_log", "mean"),
                                                  nrmse_pct=("nrmse_pct", "mean"), n_eval=("n_eval", "first"))
 
 
@@ -167,20 +167,31 @@ def predicted_vs_observed(pd_: pd.DataFrame, info: pd.DataFrame) -> pd.DataFrame
                 continue
             pred = float(R.expected_rmse(q.k, r.comp_tau2, r.comp_sigma2, r.comp_mu, meth))
             rows.append({"trait": r.trait, "model": r.model, "prep": r.prep, "target": r.target, "k": q.k, "method": q.method,
-                         "observed": q.rmse_log, "predicted": pred})
+                         "observed": q.rmse_log, "observed_mse": q.mse_log, "predicted": pred,
+                         "target_within_sd": float(np.sqrt(r.target_within_var)), "pooled_sigma": float(np.sqrt(r.comp_sigma2))})
     return pd.DataFrame(rows)
 
 
 def calib_summary(pvo: pd.DataFrame) -> pd.DataFrame:
+    """RQ3. The formula predicts the expected MSE over the population of new datasets, so the observed counterpart is
+    the root of the mean MSE over targets and repeats ('rms' curve). Also reported: mean of per-target RMSE (what a
+    typical user sees; lower than the rms by Jensen's inequality), the share of the per-target discrepancy explained
+    by heterogeneity of within-dataset scatter (target_within_sd vs pooled sigma), and the 10-90% range of the
+    per-target observed/predicted ratio."""
     out = []
     for (trait, model, prep, method), g in pvo.groupby(["trait", "model", "prep", "method"]):
-        agg = g.groupby("k")[["observed", "predicted"]].mean()
-        slope = np.polyfit(g.predicted, g.observed, 1)[0] if g.predicted.nunique() > 1 else np.nan
-        out.append({"trait": trait, "model": model, "prep": prep, "method": method,
-                    "mad_mean_curve": float((agg.observed - agg.predicted).abs().mean()),
-                    "mean_signed_diff": float((agg.observed - agg.predicted).mean()),
-                    "target_level_spearman": float(stats.spearmanr(g.predicted, g.observed).correlation) if len(g) > 3 else np.nan,
-                    "calib_slope": float(slope)})
+        agg = g.groupby("k").agg(obs_rms=("observed_mse", lambda x: float(np.sqrt(np.mean(x)))),
+                                 pred_rms=("predicted", lambda x: float(np.sqrt(np.mean(np.asarray(x) ** 2)))),
+                                 obs_mean=("observed", "mean"), pred_mean=("predicted", "mean"))
+        ratio = g.observed / g.predicted
+        rho = stats.spearmanr(g.groupby("target").target_within_sd.first(), (g.observed / g.predicted).groupby(g.target).mean()).correlation \
+            if g.target.nunique() > 3 else np.nan
+        out.append({"trait": trait, "model": model, "prep": prep, "method": method, "n_targets": g.target.nunique(),
+                    "rms_mean_abs_diff": float((agg.obs_rms - agg.pred_rms).abs().mean()),
+                    "rms_mean_rel_diff": float(((agg.obs_rms - agg.pred_rms) / agg.pred_rms).mean()),
+                    "meanrmse_mean_rel_diff": float(((agg.obs_mean - agg.pred_mean) / agg.pred_mean).mean()),
+                    "target_ratio_p10": float(np.percentile(ratio, 10)), "target_ratio_p90": float(np.percentile(ratio, 90)),
+                    "spearman_ratio_vs_within_sd": float(rho)})
     return pd.DataFrame(out)
 
 

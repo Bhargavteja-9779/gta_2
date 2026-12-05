@@ -210,15 +210,20 @@ def fig_rq3(figdir, res, tab):
     for i, (ax, t) in enumerate(zip(axs, TRAITS)):
         s = p[p.trait == t]
         for m in ("none", "mean_bias", "eb_offset"):
-            g = s[s.method == m].groupby("k")[["observed", "predicted"]].mean().reset_index()
-            if not len(g):
+            q = s[s.method == m]
+            if not len(q):
                 continue
-            ax.plot(g.k, g.observed, color=COL[m], marker=MRK[m] or "o", ms=3, lw=1.5, label=f"{LAB[m]}: observed")
-            ax.plot(g.k, g.predicted, color=COL[m], ls=":", lw=1.5, label=f"{LAB[m]}: model-implied")
+            g = q.groupby("k").agg(obs=("observed_mse", lambda x: np.sqrt(np.mean(x))),
+                                   pred=("predicted", lambda x: np.sqrt(np.mean(np.asarray(x) ** 2))),
+                                   lo=("observed", lambda x: np.percentile(x, 10)), hi=("observed", lambda x: np.percentile(x, 90))).reset_index()
+            if m == "eb_offset":
+                ax.fill_between(g.k, g.lo, g.hi, color=COL[m], alpha=0.13, lw=0, label="EB-offset: 10–90% of targets")
+            ax.plot(g.k, g.obs, color=COL[m], marker=MRK[m] or "o", ms=3, lw=1.5, label=f"{LAB[m]}: observed")
+            ax.plot(g.k, g.pred, color=COL[m], ls=":", lw=1.5, label=f"{LAB[m]}: predicted")
         ax.set_xscale("symlog", linthresh=1); ax.set_xticks([0, 1, 5, 20]); ax.set_xticklabels(["0", "1", "5", "20"])
         ax.set_title(TLAB[t], loc="left"); ax.set_xlabel("k");
         if i == 0:
-            ax.set_ylabel("Mean RMSE (log units)")
+            ax.set_ylabel("RMS error over targets (log units)")
         _panel(ax, i)
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, ncol=3, loc="lower center", bbox_to_anchor=(0.5, -0.12), fontsize=6.3)
