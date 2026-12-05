@@ -1,5 +1,21 @@
 # STATUS (live log; newest first)
 
+## 2026-12-05 ~22:35: manuscript drafted end to end (preview numbers)
+- All sections written in `manuscript/src/` (abstract, results, discussion, tables, figures, supplementary); every
+  number is a `[[ ]]` accessor. `MS_PREVIEW=<scratch> python build.py` builds a 27-page DOCX and PDF; no missing citations.
+- `manuscript/build_supplement.py` builds `supplementary/Supplementary_Material.docx/.pdf` (S1 analysis plan + Tables
+  S1–S10 + Fig. S1).
+- Corrections made while writing (verified against the tables):
+  - EB-affine has the lowest *mean* error at k = 3–10 for all traits, but per-target wins are consistent only for N~mass~.
+  - On external data, EB at k = 1–2 is slightly worse than none for LMA (×1.05, ×1.02).
+  - Only BNL-2015 is an external nitrogen few-shot target (TALL has n = 39).
+- Title changed to "How many leaves does a transferred leaf spectra–trait model need? Empirical-Bayes offset correction
+  from a few labelled samples".
+- Fig. 1 text overflow fixed; Fig. 6 panel titles show target counts.
+- NEXT: when the CNN step finishes, run `python run_all.py --mode full --resume`, then
+  `--steps timing,stats,figures`; then `python build.py` and `python build_supplement.py` without MS_PREVIEW. Then the
+  review rounds (REVIEW/), cover letter, audits and manifest.
+
 ## 2026-12-05 ~22:00: full run in progress
 **Done**
 - Phases 0–9: journal selection, topic, literature matrix, analysis plan, data, audit.

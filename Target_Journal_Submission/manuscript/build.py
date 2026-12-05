@@ -23,7 +23,7 @@ SRC = os.path.join(HERE, "src")
 _Q = os.environ.get("MS_MODE") == "quick"
 RES, TAB, FIG = (os.path.join(ROOT, d, "quick") if _Q else os.path.join(ROOT, d) for d in ("results", "tables", "figures"))
 if os.environ.get("MS_PREVIEW"):  # development only: render against a scratch results/tables directory
-    RES, TAB = os.path.join(os.environ["MS_PREVIEW"], "res"), os.path.join(os.environ["MS_PREVIEW"], "tab")
+    RES, TAB, FIG = (os.path.join(os.environ["MS_PREVIEW"], d) for d in ("res", "tab", "fig"))
 
 ABBR = {
     "Earth System Science Data": "Earth Syst. Sci. Data", "Journal of Experimental Botany": "J. Exp. Bot.",
@@ -139,6 +139,7 @@ def namespace():
         if f.endswith(".csv") and os.path.getsize(os.path.join(TAB, f)) > 2:
             ns["T"][f[:-4]] = pd.read_csv(os.path.join(TAB, f))
     ns["ROOT_DIR"] = ROOT
+    ns["FIGDIR"] = FIG
     ns["audit"] = json.load(open(os.path.join(RES, "data_audit.json")))
     ns["f2"] = lambda x: f"{x:.2f}"; ns["f3"] = lambda x: f"{x:.3f}"; ns["f1"] = lambda x: f"{x:.1f}"
     ns["pct"] = lambda x: f"{100 * x:.0f}%"
