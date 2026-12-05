@@ -244,3 +244,16 @@ def mu0_maxdiff():
 def extreme_shift_pp(traits=("LMA", "Vcmax25")):
     q = T["table_sens_extreme_decomposition"]; q = q[q.trait.isin(traits)]
     return float(100 * (q.offset_share_all - q.offset_share_excl).abs().max())
+
+
+def sso(trait, col, model="PLSR"):
+    """Variance components re-estimated from each target's sources only (the ones the EB correction used): median etc."""
+    return float(_one(T["table_rq3_sample_size_source"], trait=trait, model=model)[col].iloc[0])
+
+
+def sso_rows():
+    q = T["table_rq3_sample_size_source"]
+    order = {m: i for i, m in enumerate(["PLSR", "Ridge", "KRR", "CNN"])}
+    q = q.assign(_t=q.trait.map({t: i for i, t in enumerate(TRAITS)}), _m=q.model.map(order)).sort_values(["_t", "_m"])
+    lib = T["table_rq3_sample_size"].groupby(["trait", "model"]).k_80pct.mean()
+    return [(r, float(lib.get((r.trait, r.model), float("nan")))) for _, r in q.iterrows()]

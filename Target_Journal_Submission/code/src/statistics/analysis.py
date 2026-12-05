@@ -245,6 +245,18 @@ def run_all_stats(res: str, tab: str, cfg: dict) -> None:
                      "k_50pct": R.k_required(r.tau2_reml, r.sigma2_reml, 0.5), "k_80pct": R.k_required(r.tau2_reml, r.sigma2_reml, 0.8),
                      "k_90pct": R.k_required(r.tau2_reml, r.sigma2_reml, 0.9)})
     kq = pd.DataFrame(kreq); kq.to_csv(os.path.join(tab, "table_rq3_sample_size.csv"), index=False)
+    # components actually used by the EB correction: re-estimated from each target's sources only (median, range over targets)
+    src_c = info_fs[(info_fs.prep == "none") & (info_fs.n_target >= cfg["eligibility"]["min_target_n"])].dropna(subset=["comp_tau2"]).copy()
+    src_c["ratio"] = src_c.comp_sigma2 / src_c.comp_tau2
+    for f, nm in ((0.5, "k_50pct"), (0.8, "k_80pct"), (0.9, "k_90pct")):
+        src_c[nm] = src_c.ratio * f / (1 - f)
+    agg = src_c.groupby(["trait", "model"]).agg(n_targets=("target", "nunique"), tau2_median=("comp_tau2", "median"), tau2_min=("comp_tau2", "min"),
+                                                tau2_max=("comp_tau2", "max"), sigma2_median=("comp_sigma2", "median"),
+                                                ratio_median=("ratio", "median"), ratio_min=("ratio", "min"), ratio_max=("ratio", "max"),
+                                                k_50pct=("k_50pct", "median"), k_80pct=("k_80pct", "median"), k_90pct=("k_90pct", "median"),
+                                                k_80pct_min=("k_80pct", "min"), k_80pct_max=("k_80pct", "max")).reset_index()
+    agg.to_csv(os.path.join(tab, "table_rq3_sample_size_source.csv"), index=False)
+    S["rq3_sample_size_source"] = agg.to_dict("records")
     S["rq3_sample_size"] = kq.to_dict("records")
     # ---------------- RQ4
     ct = _read(res, "crosstrait.csv.gz")

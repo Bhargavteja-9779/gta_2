@@ -12,9 +12,9 @@
 [% for r in tab_rows('table_rq2_confirmatory') %]| [[ TL[r.trait] ]] | [[ CMP_LABEL[r.comparison] ]] | [[ r.k|int ]] | [[ r.n_datasets|int ]] | [[ '%.3f'|format(r.median_diff) ]] ([[ '%.3f'|format(r.ci95_lo) ]], [[ '%.3f'|format(r.ci95_hi) ]]) | [[ r.wins_A|int ]] | [[ '%.2f'|format(r.rank_biserial) ]] | [[ '%.3f'|format(r.p_holm) ]][[ '\\*' if r.p_holm < 0.05 else '' ]] |
 [% endfor %]
 
-**Table 3.** Variance components of the dataset offset, estimated by REML from the pooled LODO residuals of all GSTI datasets of each trait (log scale; summary values; the correction for each target used components re-estimated from its sources only), and the number of labelled leaves k~f~ = (σ̂²/τ̂²)·f/(1 − f) needed to remove a fraction f of the expected offset variance. τ̂²: between-dataset offset variance; σ̂²: within-dataset residual variance.[% if HAS_CNN %] CNN values are means over three seeds.[% endif %]
+**Table 3.** Variance components of the dataset offset (log scale) and the implied number of labelled leaves. Source-only: REML components re-estimated for each target from its source datasets alone, as used by the EB correction and the predicted errors; median over targets, with the range of σ̂²/τ̂² and of k~0.8~ in parentheses. Library: components estimated once from the pooled LODO residuals of all GSTI datasets of the trait, including the most extreme datasets. k~f~ = (σ̂²/τ̂²)·f/(1 − f) is the number of labelled leaves needed to remove a fraction f of the expected offset variance.[% if HAS_CNN %] CNN values pool the three seeds.[% endif %]
 
-| Trait | Model | τ̂² | σ̂² | σ̂²/τ̂² | k~0.5~ | k~0.8~ | k~0.9~ |
-|:--|:--|--:|--:|--:|--:|--:|--:|
-[% for r in ss_rows() %]| [[ TL[r.trait] ]] | [[ r.model ]] | [[ '%.3f'|format(r.tau2) ]] | [[ '%.3f'|format(r.sigma2) ]] | [[ '%.2f'|format(r.sigma2/r.tau2) ]] | [[ '%.1f'|format(r.k_50pct) ]] | [[ '%.1f'|format(r.k_80pct) ]] | [[ '%.1f'|format(r.k_90pct) ]] |
+| Trait | Model | Targets | τ̂² | σ̂² | σ̂²/τ̂² | k~0.5~ | k~0.8~ | k~0.9~ | Library k~0.8~ |
+|:--|:--|--:|--:|--:|:--|--:|:--|--:|--:|
+[% for r, lib in sso_rows() %]| [[ TL[r.trait] ]] | [[ r.model ]] | [[ r.n_targets|int ]] | [[ '%.3f'|format(r.tau2_median) ]] | [[ '%.3f'|format(r.sigma2_median) ]] | [[ '%.2f'|format(r.ratio_median) ]] ([[ '%.2f'|format(r.ratio_min) ]]–[[ '%.2f'|format(r.ratio_max) ]]) | [[ '%.1f'|format(r.k_50pct) ]] | [[ '%.1f'|format(r.k_80pct) ]] ([[ '%.1f'|format(r.k_80pct_min) ]]–[[ '%.1f'|format(r.k_80pct_max) ]]) | [[ '%.1f'|format(r.k_90pct) ]] | [[ '%.1f'|format(lib) ]] |
 [% endfor %]
