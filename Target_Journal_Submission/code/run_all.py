@@ -52,7 +52,7 @@ def main():
     logs = os.path.join(ROOT, "results", "experiment_logs")
     for d in (res, tab, fig, logs):
         os.makedirs(d, exist_ok=True)
-    steps = a.steps.split(",") if a.steps != "all" else ["data", "transfer", "cnn", "within", "external", "robustness", "crosstrait", "stats", "figures"]
+    steps = a.steps.split(",") if a.steps != "all" else ["data", "transfer", "cnn", "within", "external", "robustness", "crosstrait", "timing", "stats", "figures"]
     np.random.seed(cfg["seed"])
     import torch
     env = {"python": sys.version, "platform": platform.platform(), "numpy": np.__version__, "torch": torch.__version__,
@@ -64,7 +64,7 @@ def main():
 
     done_marker = {"transfer": "lodo_info_main.csv", "cnn": "lodo_info_cnn.csv", "within": "within_dataset_reference.csv",
                    "external": "lodo_info_external.csv", "robustness": "robustness_selection_noise.csv.gz",
-                   "crosstrait": "crosstrait.csv.gz"}
+                   "crosstrait": "crosstrait.csv.gz", "timing": "timing_adaptation.csv"}
 
     def step(name, fn):
         if a.resume and name in done_marker and os.path.exists(os.path.join(res, done_marker[name])):
@@ -81,6 +81,7 @@ def main():
     step("external", lambda: E.run_external(meta, X, cfg, res, quick=quick))
     step("robustness", lambda: E.run_robustness(meta, X, cfg, res, quick=quick, n_jobs=a.jobs))
     step("crosstrait", lambda: E.run_crosstrait(meta, cfg, res, quick=quick))
+    step("timing", lambda: E.run_timing(meta, X, cfg, res, quick=quick))
 
     def _stats():
         from src.statistics import analysis as S

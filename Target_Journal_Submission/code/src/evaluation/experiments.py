@@ -293,3 +293,47 @@ def run_crosstrait(meta, cfg, out, tag="main", model="PLSR", quick=False):
                         rows.append({"trait": B, "target": t, "repeat": rep, "k": k, "method": meth,
                                      "rmse_log": float(np.sqrt(np.mean(e ** 2))), "corr_TAB": float(comp["T"].loc["LMA", B] / np.sqrt(comp["T"].loc["LMA", "LMA"] * comp["T"].loc[B, B]))})
     pd.DataFrame(rows).to_csv(os.path.join(out, "crosstrait.csv.gz"), index=False)
+
+
+# ----------------------------------------------------------------------------- E8 adaptation timing
+def run_timing(meta, X, cfg, out, trait="LMA", k=10, reps=20, quick=False):
+    """Wall-clock cost of adapting a fitted model to a new dataset with k labels, per method (median of reps).
+    One representative target (the largest eligible target dataset for `trait`)."""
+    import time as _t
+    mt, Xm = _subset(meta, X, trait, cfg)
+    t = mt.dataset.value_counts().index[0]
+    y = np.log(mt[trait].to_numpy(float)); g = mt["dataset"].to_numpy(); src = g != t
+    rows = []
+    for model in ("PLSR", "Ridge", "CNN"):
+        c2 = json.loads(json.dumps(cfg))
+        if quick or model == "CNN":
+            c2["models"]["cnn"]["epochs"] = 5 if quick else c2["models"]["cnn"]["epochs"]
+        m = make_model(model, c2)
+        if model == "CNN":
+            m.nested = False
+            t0 = _t.perf_counter(); m.fit(Xm[src], y[src], g[src]); fit_s = _t.perf_counter() - t0
+            comp = {"mu": 0.0, "tau2": 0.05, "sigma2": 0.08}
+        else:
+            t0 = _t.perf_counter(); m, comp, acomp, _, fit_s = F.fit_source(model, Xm[src], y[src], g[src], c2)
+        Xt, yt = Xm[~src], y[~src]; L = np.arange(k); yh = m.predict(Xt); rl = yt[L] - yh[L]
+        meths = {"eb_offset": lambda: R.eb_offset(rl, comp), "mean_bias": lambda: R.mean_bias(rl),
+                 "slope_bias": lambda: R.slope_bias(yh[L], yt[L])}
+        if model in ("PLSR", "Ridge"):
+            def _spike(w=c2["recalibration"]["spiking_weight"]):
+                mm = make_model(model, c2)
+                for a in ("ncomp_", "alpha_", "ia_"):
+                    if hasattr(m, a):
+                        setattr(mm, a, getattr(m, a))
+                return mm.refit(np.vstack([Xm[src]] + [Xt[L]] * w), np.concatenate([y[src]] + [yt[L]] * w))
+            meths["spiking_refit"] = _spike
+        if model == "CNN":
+            meths["finetune_head"] = lambda: m.finetune_predict(Xt[L], yt[L], Xt[:1])
+        for name, fn in meths.items():
+            n = 3 if name in ("spiking_refit", "finetune_head") else reps
+            ts = []
+            for _ in range(n):
+                t0 = _t.perf_counter(); fn(); ts.append(_t.perf_counter() - t0)
+            rows.append({"model": model, "method": name, "k": k, "target": t, "n_source": int(src.sum()),
+                         "base_fit_seconds": fit_s, "adapt_seconds_median": float(np.median(ts))})
+        print(f"[timing] {model} done", flush=True)
+    pd.DataFrame(rows).to_csv(os.path.join(out, "timing_adaptation.csv"), index=False)

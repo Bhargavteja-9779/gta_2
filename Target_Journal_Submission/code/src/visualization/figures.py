@@ -305,9 +305,17 @@ def fig_error(figdir, tab, res):
     ax.axhline(0, color=TEXT2, lw=0.8); ax.set_xlabel("|True dataset offset| (log units)"); ax.set_ylabel("ΔRMSE, EB-offset − none (k = 5)")
     ax.set_title("Gain grows with offset size", loc="left"); ax.legend(fontsize=6.5); _panel(ax, 0)
     ax = axs[1]
-    ax.scatter(np.sqrt(d.target_within_var), d.delta, c=[cc[t] for t in d.trait], s=16, edgecolor="white", lw=0.5)
-    ax.axhline(0, color=TEXT2, lw=0.8); ax.set_xlabel("Within-target residual SD (log units)"); ax.set_ylabel("ΔRMSE, EB-offset − none (k = 5)")
-    ax.set_title("Gain vs within-target scatter", loc="left"); _panel(ax, 1)
+    dp = os.path.join(tab, "table_error_descriptors.csv")
+    if os.path.exists(dp):
+        de = pd.read_csv(dp)
+        for t in TRAITS:
+            s_ = de[de.trait == t]
+            ax.scatter(s_.spectral_dist, s_.abs_offset, marker=mk[t], color=cc[t], s=18, edgecolor="white", lw=0.5, zorder=3)
+        from scipy.stats import spearmanr
+        rho, pv = spearmanr(de.spectral_dist, de.abs_offset)
+        ax.text(0.03, 0.95, f"Spearman ρ = {rho:.2f} (all traits, n = {len(de)}; exploratory)", transform=ax.transAxes, va="top", fontsize=6.5, color=TEXT)
+        ax.set_xlabel("Spectral distance of target from sources (Mahalanobis, 10 PCs)"); ax.set_ylabel("|Dataset offset| (log units)")
+        ax.set_title("Offsets are larger for spectrally novel datasets", loc="left"); _panel(ax, 1)
     fig.tight_layout(); _save(fig, figdir, "Figure8_error_analysis")
 
 
