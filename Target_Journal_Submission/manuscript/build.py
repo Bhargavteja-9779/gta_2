@@ -147,6 +147,13 @@ def namespace():
     return ns
 
 
+def render_string(text, ns):
+    env = jinja2.Environment(variable_start_string="[[", variable_end_string="]]", block_start_string="[%",
+                             block_end_string="%]", comment_start_string="[#", comment_end_string="#]",
+                             undefined=jinja2.StrictUndefined, keep_trailing_newline=True)
+    return env.from_string(text).render(**ns)
+
+
 def render(path, ns):
     env = jinja2.Environment(variable_start_string="[[", variable_end_string="]]", block_start_string="[%",
                              block_end_string="%]", comment_start_string="[#", comment_end_string="#]",
@@ -189,6 +196,10 @@ def main():
         f.write("## Cited in text but missing from the verified reference list\n" + ("\n".join(f"- {c}" for c in missing) or "- none") + "\n\n")
         f.write("## Verified references not cited (omitted from the list)\n" + ("\n".join(f"- {c}" for c in uncited) or "- none") + "\n\n")
         f.write("## Reference list as printed (all DOIs resolved via Crossref/DataCite; see refs/)\n" + "\n".join(f"- {r['text']}" for r in used) + "\n")
+    ce = render(os.path.join(HERE, "audit", "claim_evidence.md"), ns)
+    open(os.path.join(ROOT, "REVIEW", "claim_evidence_audit.md"), "w").write(ce)
+    if ns.get("FAILED"):
+        print(f"WARNING: claim-evidence checks failed: {ns['FAILED']} (see REVIEW/claim_evidence_audit.md)")
     out_md = os.path.join(HERE, "build", "Final_Manuscript.md"); os.makedirs(os.path.dirname(out_md), exist_ok=True)
     open(out_md, "w").write(md)
     ref_docx = os.path.join(HERE, "build", "reference.docx")

@@ -257,3 +257,41 @@ def sso_rows():
     q = q.assign(_t=q.trait.map({t: i for i, t in enumerate(TRAITS)}), _m=q.model.map(order)).sort_values(["_t", "_m"])
     lib = T["table_rq3_sample_size"].groupby(["trait", "model"]).k_80pct.mean()
     return [(r, float(lib.get((r.trait, r.model), float("nan")))) for _, r in q.iterrows()]
+
+
+FAILED = []
+
+
+def ok(cond):
+    if not bool(cond):
+        FAILED.append(len(FAILED) + 1)
+        return "✘"
+    return "✔"
+
+
+def eb_max_rel():
+    q = T["table_rq2_relative"]; q = q[(q.model == "PLSR") & (q.prep == "none") & (q.method == "eb_offset")]
+    return float(q.mean_rel.max())
+
+
+def conf_all_neg(comparison, k):
+    return all(conf(t, comparison, k).median_diff < 0 for t in TRAITS)
+
+
+def conf_min_p(comparison, k):
+    return min(conf(t, comparison, k).p_holm for t in TRAITS)
+
+
+def affine_best_3_10():
+    allm = ("eb_offset", "eb_affine", "mean_bias", "slope_bias", "spiking", "merge", "target_only")
+    return all(best_method(t, k, allm) == "eb_affine" for t in TRAITS for k in (3, 5, 8, 10))
+
+
+def ks_summary():
+    q = T["table_robustness_tests"]; q = q[(q.exp == "selection") & (q.k == 5) & (q.method == "eb_offset")]
+    return "; ".join(f"{TL[r.trait]} {int(r.wins_A)}/{int(r.n_datasets)}" for _, r in q.iterrows())
+
+
+def ks_no_better():
+    q = T["table_robustness_tests"]; q = q[(q.exp == "selection") & (q.comparison == "KS vs random")]
+    return bool(((q.median_diff >= 0) | (q.p_wilcoxon > 0.05)).all())
