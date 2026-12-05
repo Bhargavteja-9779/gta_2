@@ -61,19 +61,19 @@ def _panel(ax, i, x=-0.14, y=1.06):
 # ----------------------------------------------------------------------------- Fig 1 workflow (schematic, no data)
 def fig_workflow(figdir):
     fig, ax = plt.subplots(figsize=(180 * MM, 62 * MM)); ax.axis("off"); ax.set_xlim(0, 100); ax.set_ylim(0, 34)
-    boxes = [(1, 19, 18, 13, "Source datasets\n(GSTI, s = 1…S)\nleaf spectra + traits"),
-             (23, 19, 20, 13, "Base model f\n(PLSR / Ridge / KRR / CNN)\nfitted on all sources"),
-             (23, 2, 20, 13, "Nested leave-one-\nsource-out residuals\nr$_{si}$ = y$_{si}$ − f$_{−s}$(x$_{si}$)"),
-             (47, 2, 20, 13, "REML: r$_{si}$ = μ + b$_s$ + e$_{si}$\nτ² (between-dataset)\nσ² (within-dataset)"),
-             (47, 19, 20, 13, "New dataset t\npredict ŷ = f(x)\nlabel k leaves → r̄$_t$"),
-             (71, 19, 27, 13, "EB-offset: b̂$_t$ = μ + w$_k$(r̄$_t$ − μ)\nw$_k$ = kτ²/(kτ² + σ²)\nŷ$^{*}$ = f(x) + b̂$_t$"),
-             (71, 2, 27, 13, "Planning rule\nE[RMSE(k)]² = σ² + τ²σ²/(kτ²+σ²)\nk$_{90}$ = 9σ²/τ²")]
+    boxes = [(0, 19, 16, 13, "Source datasets\n(GSTI, s = 1…S)\nspectra + traits"),
+             (19, 19, 23, 13, "Base model f\nPLSR, ridge, KRR or CNN\nfitted on all sources"),
+             (19, 2, 23, 13, "Nested leave-one-\nsource-out residuals\nr$_{si}$ = y$_{si}$ − f$_{−s}$(x$_{si}$)"),
+             (45, 2, 23, 13, "REML fit of\nr$_{si}$ = μ + b$_s$ + e$_{si}$\nτ² (between), σ² (within)"),
+             (45, 19, 23, 13, "New dataset t\npredict ŷ = f(x)\nlabel k leaves → $\\bar{r}_t$"),
+             (71, 19, 29, 13, "EB offset\n$\\hat{b}_t$ = μ + w$_k$($\\bar{r}_t$ − μ)\nw$_k$ = kτ²/(kτ² + σ²)\nŷ$^{*}$ = f(x) + $\\hat{b}_t$"),
+             (71, 2, 29, 13, "Planning rule\nE[MSE(k)] = σ² + τ²σ²/(kτ² + σ²)\nk$_{0.9}$ = 9σ²/τ²")]
     for x, y, w, h, t in boxes:
         ax.add_patch(plt.Rectangle((x, y), w, h, fc="#f3f7fd", ec="#257de0", lw=1.0))
-        ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=7, color=TEXT)
+        ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=6.3, color=TEXT, linespacing=1.35)
     arr = dict(arrowstyle="-|>", color=TEXT2, lw=1)
-    for a, b in [((19, 25.5), (23, 25.5)), ((33, 19), (33, 15)), ((43, 8.5), (47, 8.5)), ((43, 25.5), (47, 25.5)),
-                 ((67, 25.5), (71, 25.5)), ((57, 15), (57, 19)), ((67, 8.5), (71, 8.5)), ((67, 12), (74, 19))]:
+    for a, b in [((16, 25.5), (19, 25.5)), ((30.5, 19), (30.5, 15)), ((42, 8.5), (45, 8.5)), ((42, 25.5), (45, 25.5)),
+                 ((68, 25.5), (71, 25.5)), ((56.5, 15), (56.5, 19)), ((68, 8.5), (71, 8.5)), ((68, 13), (73, 19))]:
         ax.annotate("", b, a, arrowprops=arr)
     _save(fig, figdir, "Figure1_workflow")
 
@@ -238,7 +238,7 @@ def fig_external(figdir, tab, res):
     methods = ["none", "eb_offset", "eb_affine", "mean_bias", "slope_bias"]
     for i, t in enumerate(["LMA", "Narea"]):
         if len(rel[rel.trait == t]):
-            _curves(axs[i], rel, t, "PLSR", methods, title=f"External: {TLAB[t]} (PLSR)", ylabel=i == 0)
+            _curves(axs[i], rel, t, "PLSR", methods, title=f"External {TLAB[t]} ({int(rel[rel.trait == t].n_targets.max())} target{'s' if rel[rel.trait == t].n_targets.max() > 1 else ''})", ylabel=i == 0)
             _logrel(axs[i])
         _panel(axs[i], i)
     h, l = axs[0].get_legend_handles_labels()

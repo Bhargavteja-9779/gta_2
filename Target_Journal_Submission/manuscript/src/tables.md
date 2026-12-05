@@ -2,7 +2,7 @@
 
 | Trait | Samples | Datasets | Targets | Species | Spectrometer models | Trait median (range) | Samples per dataset |
 |:--|--:|--:|--:|--:|--:|:--|:--|
-[% for r in tab_rows('table_data_summary') %]| [[ ext_label(r.trait) ]] | [[ '{:,}'.format(r.n_samples|int) ]] | [[ r.n_datasets|int ]] | [[ (r.n_targets|int) if r.n_targets == r.n_targets else '–' ]] | [[ r.n_species|int ]] | [[ r.n_spectrometers|int ]] | [[ g3(r['median']) ]] ([[ g3(r['min']) ]]–[[ g3(r['max']) ]]) | [[ r.dataset_n_min|int ]]–[[ r.dataset_n_max|int ]] |
+[% for r in tab_rows('table_data_summary') %]| [[ ext_label(r.trait) ]] | [[ '{:,}'.format(r.n_samples|int) ]] | [[ r.n_datasets|int ]] | [[ (r.n_targets|int) if r.n_targets == r.n_targets else '–' ]] | [[ r.n_species|int ]] | [[ r.n_spectrometers|int ]] | [[ g3(r['median']) ]] ([[ g3(r['min']) ]]–[[ g3(r['max']) ]]) | [[ nrange(r.dataset_n_min, r.dataset_n_max) ]] |
 [% endfor %]
 
 **Table 2.** Pre-specified confirmatory tests (PLSR). Δ is the median paired difference in target RMSE (log units; negative favours EB-offset) with a 95% bootstrap confidence interval. Wins: number of target datasets in which EB-offset had the lower mean RMSE over 30 random draws of the k labelled leaves. p: two-sided Wilcoxon signed-rank test, Holm-adjusted within trait over the four comparisons. r~rb~: rank-biserial correlation.

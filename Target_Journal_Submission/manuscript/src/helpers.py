@@ -197,7 +197,12 @@ def ss_rows():
 
 
 def g3(x):
-    return f"{x:.3g}" if abs(x) < 10 else f"{x:.0f}"
+    return f"{x:.3g}" if abs(x) < 100 else f"{x:,.0f}"
+
+
+def nrange(a, b):
+    a, b = int(a), int(b)
+    return f"{a:,}" if a == b else f"{a:,}–{b:,}"
 
 
 def ext_label(s):

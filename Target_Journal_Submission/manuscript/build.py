@@ -153,6 +153,12 @@ def render(path, ns):
     return env.from_string(open(path).read()).render(**ns)
 
 
+def unicode_minus(text):
+    """Typeset negative numbers with a true minus sign (outside LaTeX math)."""
+    chunks = re.split(r"(\$\$.*?\$\$|\$[^$\n]+\$)", text, flags=re.S)
+    return "".join(c if c.startswith("$") else re.sub(r"(?<![\w~^.\-])-(?=\d|\.\d)", "\u2212", c) for c in chunks)
+
+
 def main():
     ns = namespace()
     if os.path.exists(os.path.join(SRC, "helpers.py")):
@@ -163,7 +169,7 @@ def main():
                  "FUNDING", "COI", "GENAI", "SUPPLEMENTARY", "AUTHORS", "AFFILIATIONS", "CORRESPONDENCE",
                  "CODE_AVAILABILITY_SHORT"):
         p = os.path.join(SRC, f"{name.lower()}.md")
-        parts[name] = render(p, ns).strip() if os.path.exists(p) else f"[{name} TO BE WRITTEN]"
+        parts[name] = unicode_minus(render(p, ns).strip()) if os.path.exists(p) else f"[{name} TO BE WRITTEN]"
     for k, v in ns.get("SCALARS", {}).items():
         parts[k] = str(v)
     for k, v in parts.items():
