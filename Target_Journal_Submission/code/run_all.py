@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--config", default=os.path.join(CODE, "config", "default.yaml"))
     ap.add_argument("--steps", default="all", help="comma list: data,transfer,cnn,within,external,robustness,crosstrait,stats,figures")
     ap.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1))
+    ap.add_argument("--resume", action="store_true", help="skip experiment steps whose output files already exist")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
     quick = a.mode == "quick"
@@ -61,7 +62,14 @@ def main():
     meta, X, wl = L.load_processed(cfg)
     timings = {}
 
+    done_marker = {"transfer": "lodo_info_main.csv", "cnn": "lodo_info_cnn.csv", "within": "within_dataset_reference.csv",
+                   "external": "lodo_info_external.csv", "robustness": "robustness_selection_noise.csv.gz",
+                   "crosstrait": "crosstrait.csv.gz"}
+
     def step(name, fn):
+        if a.resume and name in done_marker and os.path.exists(os.path.join(res, done_marker[name])):
+            print(f"== step {name} skipped (--resume; output exists)", flush=True)
+            return
         if name in steps:
             s = time.time(); fn(); timings[name] = round(time.time() - s, 1)
             print(f"== step {name} finished in {timings[name]} s", flush=True)

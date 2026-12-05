@@ -1,0 +1,43 @@
+# STATUS (live log; newest first)
+
+## 2026-12-05 ~22:00: full run in progress
+**Done**
+- Phases 0–9: journal selection, topic, literature matrix, analysis plan, data, audit.
+- Implementation: 14 tests pass; quick mode passes end to end.
+- Manuscript build pipeline; Introduction and Methods drafted in `manuscript/src/manuscript.md`.
+
+**Full run** (`python run_all.py --mode full`, log `results/experiment_logs/full_run.log`)
+- `transfer` step: DONE (outputs `results/*_main.*`).
+- `cnn` step: RUNNING (~2.5–3 h on 4 CPUs). If the container dies, rerun with `--resume`. The CNN step only saves at
+  the end, so it reruns from scratch.
+- `within`, `external`, `robustness`, `crosstrait`, `stats`, `figures`: pending in the official run. They were also
+  computed in a scratch preview to start writing early.
+
+**Key preliminary findings (PLSR; verify against the final tables before writing):**
+- **RQ1:** the offset share of pooled LODO MSE is 36–58% (unweighted per dataset 26–45%); the slope share is 6–19%.
+  Offsets are a large but NOT dominant share. The working title "offsets dominate" was wrong and has been abandoned.
+- **RQ2 confirmatory (Holm within trait).**
+  - EB vs none, k=5: significant for LMA (p=0.027) and Vcmax25 (0.043); Nmass 0.078; Narea 0.30. Direction favours EB
+    for all four traits.
+  - EB vs mean-bias, k=1: significant for LMA and Vcmax25.
+  - EB vs spiking, k=10: no significant difference; spiking better for Nmass at k ≥ 10.
+- **RQ2 exploratory.** EB-offset beats slope–bias strongly at k=3. EB-affine beats EB-offset at k ≥ 5 for Nmass and
+  Vcmax25. Mean relative RMSE at k=5: LMA 0.84, Nmass 0.81, Narea 0.79, Vcmax25 0.90.
+- **RQ3.** At the population level the predicted RMS error is within about ±17% of observed. The per-target
+  observed/predicted ratio ranges 0.4–1.9 and tracks each target's own within-dataset scatter. So the formula is a
+  planning rule on average, not a per-dataset guarantee. The metric was fixed after results were seen; this is logged as
+  a deviation.
+
+**Next steps**
+1. Wait for the full run (or `--resume`). Then:
+   - run `python run_all.py --mode full --steps stats,figures`;
+   - inspect all figures for layout;
+   - review the external, NEON-instrument, robustness and cross-trait results and the error descriptors (E9).
+2. Revise the title and framing to match the evidence. Suggested: "How many leaves does a transferred leaf
+   spectra–trait model need? Empirical-Bayes recalibration from a handful of labelled samples".
+3. Write `manuscript/src/results.md`, `discussion.md`, `abstract.md`, `tables.md` and `figures.md`. Pull every number
+   with `[[ ]]` accessors from `helpers.py`.
+4. Write `REVIEW/review_01..10.md` (distinct adversarial reviewers), apply fixes, then write `final_audit.md`, the
+   claim–evidence audit and the rejection-risk report.
+5. Produce `cover_letter.docx`, copy the final figures and tables, complete the supplementary material and file
+   manifest, and give the READY / NOT READY decision.
