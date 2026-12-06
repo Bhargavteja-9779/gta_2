@@ -191,8 +191,19 @@ def fig_rq2(figdir, tab):
         fig, axs = plt.subplots(len(models), 4, figsize=(180 * MM, 50 * MM * len(models)), squeeze=False, sharex=True)
         for i, m in enumerate(models):
             for j, t in enumerate(TRAITS):
-                _curves(axs[i, j], rel, t, m, methods + ["finetune"], ylabel=j == 0)
-                _logrel(axs[i, j])
+                ax = axs[i, j]
+                r = rel[(rel.trait == t) & (rel.model == m) & (rel.prep == "none")]
+                if not len(r):
+                    ax.axis("off")
+                    ax.text(0.5, 0.5, f"{TLAB[t]} ({m}):\nfew-shot not run\n(pre-specified scope)", ha="center", va="center",
+                            transform=ax.transAxes, fontsize=7, color=TEXT2)
+                    continue
+                _curves(ax, rel, t, m, methods + ["finetune"], ylabel=False,
+                        title=f"{TLAB[t]}, {m} ({int(r.n_targets.max())})")
+                ax.set_xlabel("k" if i == len(models) - 1 else "")
+                if j == 0:
+                    ax.set_ylabel("Relative RMSE")
+                _logrel(ax)
         h, l = [], []
         for ax in axs.flat:
             for hh, ll in zip(*ax.get_legend_handles_labels()):

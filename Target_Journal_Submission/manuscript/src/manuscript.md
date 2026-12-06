@@ -54,7 +54,7 @@ All models were trained on the source datasets only. Hyperparameters were chosen
 - **PLSR**, the community standard for leaf traits (Wold et al., 2001; Burnett et al., 2021): NIPALS PLS1, 1–25 components.
 - **Ridge regression**: penalty chosen from six values on a grid relative to the mean squared singular value of the centered spectra.
 - **Kernel ridge regression (KRR)** with a radial basis function kernel on band-standardized spectra, implemented with the Nyström approximation (800 landmarks; Williams and Seeger, 2001). Kernel width and penalty were chosen from a 4 × 3 grid.
-- **A one-dimensional convolutional neural network (CNN)**: three convolutional layers (16, 32, 32 filters) and a two-layer dense head, trained for 150 epochs with AdamW (Loshchilov and Hutter, 2019). CNN results are averaged over three seeds for RQ1. Few-shot CNN experiments use one seed (computational budget; Supplementary Material S1).
+- **A one-dimensional convolutional neural network (CNN)**: three convolutional layers (16, 32, 32 filters) and a two-layer dense head, trained for 150 epochs with AdamW (Loshchilov and Hutter, 2019). CNN results are averaged over three seeds for RQ1. Few-shot CNN experiments use one seed and LMA, N~mass~ and N~area~ only (computational budget, fixed before the main experiments; Supplementary Material S1).
 
 Reflectance was used without preprocessing in the main analysis. Standard normal variate (SNV; Barnes et al., 1989) and Savitzky–Golay first derivative (window 7, order 2; Savitzky and Golay, 1964) were used as robustness checks.
 

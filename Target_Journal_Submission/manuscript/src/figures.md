@@ -14,4 +14,4 @@
 
 ![**Figure 8.** When are offsets large? (exploratory). **(A)** Change in RMSE from EB-offset correction (k = 5) relative to no correction against the absolute true offset of each target dataset. **(B)** Absolute offset against the spectral distance of the target from its sources (Mahalanobis distance of the target's mean spectrum in the space of the first 10 principal components of the source spectra).]([[ FIGDIR ]]/Figure8_error_analysis.png)
 
-![**Figure 9.** Cross-trait correction from LMA labels (RQ4). Mean RMSE of N~mass~, N~area~ and V~cmax,25~ on targets that also have LMA, with no correction, multivariate EB using k LMA labels, the LMA offset copied naively, and EB using k labels of the trait itself.]([[ FIGDIR ]]/Figure9_crosstrait.png)
+![**Figure 9.** Cross-trait correction from LMA labels (RQ4). Mean RMSE relative to no correction of N~mass~, N~area~ and V~cmax,25~ on targets that also have LMA, with no correction, multivariate EB using k LMA labels, the LMA offset copied naively, and EB using k labels of the trait itself.]([[ FIGDIR ]]/Figure9_crosstrait.png)

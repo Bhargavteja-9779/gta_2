@@ -129,8 +129,8 @@ def main():
                    + "\n\n**(d)** RQ3: percentiles over targets and k of observed/predicted RMSE for EB-offset (PLSR), with the pooled σ̂² "
                    "and with each target's own within-dataset variance (oracle).\n\n" + md_table(T["table_sens_rq3_own_sigma"]))
     figdir = build.FIG
-    sec.append(f"# Figure S1\n\n![**Figure S1.** Few-label correction for ridge, kernel ridge and (if available) CNN base models; "
-               f"layout as in Figure 4.]({figdir}/FigureS1_fewshot_other_models.png)")
+    sec.append(f"# Figure S1\n\n![**Figure S1.** Few-label correction for ridge, kernel ridge and CNN base models (number of target datasets in parentheses); "
+               f"layout as in Figure 4. CNN few-shot runs covered LMA, N~mass~ and N~area~ only (pre-specified).]({figdir}/FigureS1_fewshot_other_models.png)")
     md = build.unicode_minus("\n\n".join(sec))
     out = os.path.join(HERE, "build", "Supplementary_Material.md"); os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(md)

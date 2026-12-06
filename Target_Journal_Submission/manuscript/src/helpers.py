@@ -147,13 +147,15 @@ def _cnn_ft_sentence():
     if not HAS_CNN:
         return ""
     r = lambda t, m, k: rel(t, m, k, "CNN")
-    return ("For the CNN, fine-tuning the output head on the k labelled leaves was less accurate than EB-offset "
-            if r("LMA", "finetune", 5) > r("LMA", "eb_offset", 5) else
-            "For the CNN, fine-tuning the output head on the k labelled leaves was at least as accurate as EB-offset ") + (
-        f"at k = 5 for LMA (mean relative RMSE {r('LMA', 'finetune', 5):.2f} vs {r('LMA', 'eb_offset', 5):.2f}); "
-        f"at k = 20 the values were {r('LMA', 'finetune', 20):.2f} vs {r('LMA', 'eb_offset', 20):.2f} "
-        f"(N~mass~ {r('Nmass', 'finetune', 20):.2f} vs {r('Nmass', 'eb_offset', 20):.2f}; "
-        f"V~cmax,25~ {r('Vcmax25', 'finetune', 20):.2f} vs {r('Vcmax25', 'eb_offset', 20):.2f}).")
+    ft3 = ["LMA", "Nmass", "Narea"]
+    worse5 = sum(r(t, "finetune", 5) > r(t, "eb_offset", 5) for t in ft3)
+    better20 = sum(r(t, "finetune", 20) < r(t, "eb_offset", 20) for t in ft3)
+    return (f"For the CNN (few-shot runs for LMA, N~mass~ and N~area~), fine-tuning the dense head on the k labelled leaves "
+            f"was less accurate than EB-offset at k = 5 for {worse5} of 3 traits (LMA: mean relative RMSE "
+            f"{r('LMA', 'finetune', 5):.2f} vs {r('LMA', 'eb_offset', 5):.2f}; with one leaf it increased the LMA error, "
+            f"×{r('LMA', 'finetune', 1):.2f}), but more accurate at k = 20 for {better20} of 3 traits "
+            f"(LMA {r('LMA', 'finetune', 20):.2f} vs {r('LMA', 'eb_offset', 20):.2f}; N~mass~ {r('Nmass', 'finetune', 20):.2f} vs "
+            f"{r('Nmass', 'eb_offset', 20):.2f}; N~area~ {r('Narea', 'finetune', 20):.2f} vs {r('Narea', 'eb_offset', 20):.2f}).")
 
 
 CNN_FT_SENTENCE = _cnn_ft_sentence()
