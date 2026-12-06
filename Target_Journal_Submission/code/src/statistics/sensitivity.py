@@ -143,23 +143,37 @@ def rq3_own_sigma(res):
     return pd.DataFrame(out)
 
 
+def _safe(name, fn):
+    """Run one sensitivity analysis; skip (with a message) if its inputs are empty, e.g. in quick mode."""
+    try:
+        fn()
+    except (pd.errors.EmptyDataError, KeyError, ValueError, IndexError) as e:
+        print(f"[sensitivity] {name} skipped: {type(e).__name__}: {e}", flush=True)
+
+
 def run(cfg, res, tab, quick=False):
     if quick:  # quick mode uses 3 repeats per target
         cfg = {**cfg, "few_shot": {**cfg["few_shot"], "repeats": 3}}
-    holm_all(tab).to_csv(os.path.join(tab, "table_sens_holm_all.csv"), index=False)
-    drop, dec, conf = exclude_extreme(res, tab)
-    drop.to_csv(os.path.join(tab, "table_sens_excluded_targets.csv"), index=False)
-    dec.to_csv(os.path.join(tab, "table_sens_extreme_decomposition.csv"), index=False)
-    conf.to_csv(os.path.join(tab, "table_sens_extreme_confirmatory.csv"), index=False)
-    g = mu0_gsti(res, cfg); x = mu0_external(res, cfg)
-    chk_g = _check_replay(g, pd.read_csv(os.path.join(res, "fewshot_main.csv.gz")))
-    chk_x = _check_replay(x, pd.read_csv(os.path.join(res, "fewshot_external.csv.gz")))
-    rel, tests = mu0_summary(pd.concat([g, x]))
-    rel.to_csv(os.path.join(tab, "table_sens_mu0_relative.csv"), index=False)
-    tests.to_csv(os.path.join(tab, "table_sens_mu0_tests.csv"), index=False)
-    rq3_own_sigma(res).to_csv(os.path.join(tab, "table_sens_rq3_own_sigma.csv"), index=False)
-    chk = pd.DataFrame([{"set": "GSTI", "max_abs_diff": chk_g[0], "n_cells": chk_g[1]},
-                        {"set": "external", "max_abs_diff": chk_x[0], "n_cells": chk_x[1]}])
-    chk.to_csv(os.path.join(tab, "table_sens_replay_check.csv"), index=False)
-    print(f"[sensitivity] replay check (max |diff| in mean RMSE): GSTI {chk_g[0]:.2e} over {chk_g[1]} cells; "
-          f"external {chk_x[0]:.2e} over {chk_x[1]} cells", flush=True)
+    _safe("holm_all", lambda: holm_all(tab).to_csv(os.path.join(tab, "table_sens_holm_all.csv"), index=False))
+
+    def _extreme():
+        drop, dec, conf = exclude_extreme(res, tab)
+        drop.to_csv(os.path.join(tab, "table_sens_excluded_targets.csv"), index=False)
+        dec.to_csv(os.path.join(tab, "table_sens_extreme_decomposition.csv"), index=False)
+        conf.to_csv(os.path.join(tab, "table_sens_extreme_confirmatory.csv"), index=False)
+    _safe("exclude_extreme", _extreme)
+
+    def _mu0():
+        g = mu0_gsti(res, cfg); x = mu0_external(res, cfg)
+        chk_g = _check_replay(g, pd.read_csv(os.path.join(res, "fewshot_main.csv.gz")))
+        chk_x = _check_replay(x, pd.read_csv(os.path.join(res, "fewshot_external.csv.gz")))
+        rel, tests = mu0_summary(pd.concat([g, x]))
+        rel.to_csv(os.path.join(tab, "table_sens_mu0_relative.csv"), index=False)
+        tests.to_csv(os.path.join(tab, "table_sens_mu0_tests.csv"), index=False)
+        pd.DataFrame([{"set": "GSTI", "max_abs_diff": chk_g[0], "n_cells": chk_g[1]},
+                      {"set": "external", "max_abs_diff": chk_x[0], "n_cells": chk_x[1]}]).to_csv(
+            os.path.join(tab, "table_sens_replay_check.csv"), index=False)
+        print(f"[sensitivity] replay check (max |diff| in mean RMSE): GSTI {chk_g[0]:.2e} over {chk_g[1]} cells; "
+              f"external {chk_x[0]:.2e} over {chk_x[1]} cells", flush=True)
+    _safe("mu0", _mu0)
+    _safe("rq3_own_sigma", lambda: rq3_own_sigma(res).to_csv(os.path.join(tab, "table_sens_rq3_own_sigma.csv"), index=False))

@@ -131,7 +131,7 @@ def main():
     figdir = build.FIG
     sec.append(f"# Figure S1\n\n![**Figure S1.** Few-label correction for ridge, kernel ridge and CNN base models (number of target datasets in parentheses); "
                f"layout as in Figure 4. CNN few-shot runs covered LMA, N~mass~ and N~area~ only (pre-specified).]({figdir}/FigureS1_fewshot_other_models.png)")
-    md = build.unicode_minus("\n\n".join(sec))
+    md = build.size_pipe_tables(build.unicode_minus("\n\n".join(sec)))
     out = os.path.join(HERE, "build", "Supplementary_Material.md"); os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(md)
     ref_docx = os.path.join(HERE, "build", "reference.docx")

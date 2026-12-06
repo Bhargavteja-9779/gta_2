@@ -161,6 +161,30 @@ def render(path, ns):
     return env.from_string(open(path).read()).render(**ns)
 
 
+def size_pipe_tables(md):
+    """Rewrite pipe-table separator rows so pandoc's relative column widths follow the content width."""
+    lines = md.split("\n"); out = []; i = 0
+    sep_re = re.compile(r"^\|(\s*:?-+:?\s*\|)+\s*$")
+    while i < len(lines):
+        if i + 1 < len(lines) and lines[i].startswith("|") and sep_re.match(lines[i + 1]):
+            j = i + 2
+            while j < len(lines) and lines[j].startswith("|"):
+                j += 1
+            rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in [lines[i]] + lines[i + 2:j]]
+            seps = [c.strip() for c in lines[i + 1].strip().strip("|").split("|")]
+            n = len(seps)
+            widths = [max(4, min(40, max(len(re.sub(r"[~^*]", "", r[k])) if k < len(r) else 0 for r in rows))) for k in range(n)]
+            new = []
+            for k, sp in enumerate(seps):
+                d = "-" * widths[k]
+                new.append((":" if sp.startswith(":") else "-") + d + (":" if sp.endswith(":") else "-"))
+            out += [lines[i], "|" + "|".join(new) + "|"] + lines[i + 2:j]
+            i = j
+        else:
+            out.append(lines[i]); i += 1
+    return "\n".join(out)
+
+
 def unicode_minus(text):
     """Typeset negative numbers with a true minus sign (outside LaTeX math)."""
     chunks = re.split(r"(\$\$.*?\$\$|\$[^$\n]+\$)", text, flags=re.S)
@@ -200,6 +224,7 @@ def main():
     open(os.path.join(ROOT, "REVIEW", "claim_evidence_audit.md"), "w").write(ce)
     if ns.get("FAILED"):
         print(f"WARNING: claim-evidence checks failed: {ns['FAILED']} (see REVIEW/claim_evidence_audit.md)")
+    md = size_pipe_tables(md)
     out_md = os.path.join(HERE, "build", "Final_Manuscript.md"); os.makedirs(os.path.dirname(out_md), exist_ok=True)
     open(out_md, "w").write(md)
     ref_docx = os.path.join(HERE, "build", "reference.docx")
@@ -218,7 +243,7 @@ def main():
 CSS = """
 body { font-family: 'Times New Roman', 'Liberation Serif', serif; font-size: 12pt; line-height: 1.6; max-width: 170mm; margin: auto; }
 h1 { font-size: 15pt; margin-top: 1.4em; } h2 { font-size: 13pt; } h1.title { font-size: 17pt; text-align: center; }
-table { border-collapse: collapse; font-size: 9pt; margin: 0.6em 0; line-height: 1.25; }
+table { border-collapse: collapse; font-size: 8pt; width: 100%; margin: 0.6em 0; line-height: 1.25; }
 th, td { border-top: 0.5pt solid #444; border-bottom: 0.5pt solid #444; padding: 2px 5px; text-align: left; }
 figure { margin: 1em 0; page-break-inside: avoid; } img { max-width: 100%; }
 figcaption { font-size: 10.5pt; } math[display=block] { margin: 0.6em 0; }

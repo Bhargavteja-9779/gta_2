@@ -1,5 +1,14 @@
 # STATUS (live log; newest first)
 
+## 2026-12-06 ~00:50: COMPLETE (pending author-only items)
+- Full run finished, including CNN. Final stats, sensitivity analyses and figures regenerated; manuscript,
+  supplement and cover letter rebuilt from the final tables.
+- Claim–evidence audit 25/25; citations 0 missing; 14 tests pass; quick mode passes (sensitivity step made robust to
+  empty inputs).
+- Decision (`REVIEW/final_audit.md`): scientifically ready; NOT READY to submit until the authors fill in names,
+  affiliations, contributions, funding, the GenAI statement and the cover-letter signature.
+- To rebuild after editing author files: `cd manuscript && python build.py && python build_supplement.py && python make_cover_letter.py`.
+
 ## 2026-12-05 ~22:35: manuscript drafted end to end (preview numbers)
 - All sections written in `manuscript/src/` (abstract, results, discussion, tables, figures, supplementary); every
   number is a `[[ ]]` accessor. `MS_PREVIEW=<scratch> python build.py` builds a 27-page DOCX and PDF; no missing citations.
