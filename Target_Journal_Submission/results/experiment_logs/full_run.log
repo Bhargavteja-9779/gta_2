@@ -31,3 +31,25 @@
 [external] Narea done
 == step external finished in 4.8 s
 [prep_snv] LMA PLSR done (15 targets)
+[prep_snv] Nmass PLSR done (14 targets)
+[prep_snv] Narea PLSR done (13 targets)
+[prep_snv] Vcmax25 PLSR done (26 targets)
+[prep_sg1] LMA PLSR done (15 targets)
+[prep_sg1] Nmass PLSR done (14 targets)
+[prep_sg1] Narea PLSR done (13 targets)
+[prep_sg1] Vcmax25 PLSR done (26 targets)
+[robustness] LMA done
+[robustness] Nmass done
+[robustness] Narea done
+[robustness] Vcmax25 done
+== step robustness finished in 338.3 s
+== step crosstrait finished in 1.7 s
+== step stats finished in 13.1 s
+== step figures finished in 5.4 s
+[timing] PLSR done
+[timing] Ridge done
+[timing] CNN done
+== step timing finished in 15.7 s
+[sensitivity] replay check (max |diff| in mean RMSE): GSTI 2.22e-16 over 900 cells; external 1.11e-16 over 324 cells
+== step stats finished in 18.4 s
+== step figures finished in 5.2 s

@@ -1,0 +1,21 @@
+trait,descriptor,test,n,stat,p
+LMA,range_shift_z,spearman,15,0.4035714285714285,0.13576799650365623
+LMA,spectral_dist,spearman,15,0.48571428571428565,0.06642631232518953
+LMA,shared_instrument,mannwhitney (True vs False); stat = median diff,15,0.12294246417355406,0.01904761904761905
+LMA,plant_type,mannwhitney (Agricultural vs Wild); stat = median diff,15,0.011376439751144302,0.5286713286713286
+Narea,range_shift_z,spearman,13,0.46153846153846156,0.11237597055825145
+Narea,spectral_dist,spearman,13,0.13736263736263735,0.6545168402947127
+Narea,shared_instrument,mannwhitney (True vs False); stat = median diff,13,0.05947137878980385,0.3706293706293706
+Narea,plant_type,mannwhitney (Agricultural vs Wild); stat = median diff,13,-0.040424019284134055,0.6216006216006216
+Nmass,range_shift_z,spearman,14,0.2,0.49300373504
+Nmass,spectral_dist,spearman,14,0.6879120879120879,0.0065400424918419155
+Nmass,shared_instrument,mannwhitney (True vs False); stat = median diff,14,0.0492340158417226,0.36813186813186816
+Nmass,plant_type,mannwhitney (Agricultural vs Wild); stat = median diff,14,0.018507914156728256,0.662004662004662
+Vcmax25,range_shift_z,spearman,26,0.13162393162393163,0.5215597724290131
+Vcmax25,spectral_dist,spearman,26,0.42632478632478626,0.02987233879546523
+Vcmax25,shared_instrument,mannwhitney (True vs False); stat = median diff,26,0.1101150273395742,0.3446153846153846
+Vcmax25,plant_type,mannwhitney (Agricultural vs Wild); stat = median diff,26,0.08084284784789988,0.8125242693153686
+all,range_shift_z,spearman,68,0.24220330572202922,0.04659451814323885
+all,spectral_dist,spearman,68,0.4034431423445432,0.0006462265994745981
+all,shared_instrument,mannwhitney (True vs False); stat = median diff,68,0.09881901567202636,0.015709004046615564
+all,plant_type,mannwhitney (Agricultural vs Wild); stat = median diff,68,0.03232662877255141,0.6699923343228595

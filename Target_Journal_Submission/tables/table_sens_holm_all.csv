@@ -1,0 +1,17 @@
+trait,comparison,k,n_datasets,p_wilcoxon,p_holm,p_holm_all16
+LMA,eb_offset vs none,5,11,0.0068359375,0.02734375,0.1025390625
+LMA,eb_offset vs mean_bias,1,11,0.0068359375,0.02734375,0.1025390625
+LMA,eb_offset vs mean_bias,3,11,0.0185546875,0.037109375,0.22265625
+LMA,eb_offset vs spiking,10,11,0.1015625,0.1015625,0.8125
+Nmass,eb_offset vs none,5,9,0.01953125,0.078125,0.22265625
+Nmass,eb_offset vs mean_bias,1,9,0.25,0.2578125,1.0
+Nmass,eb_offset vs mean_bias,3,9,0.12890625,0.2578125,0.90234375
+Nmass,eb_offset vs spiking,10,9,0.0390625,0.1171875,0.390625
+Narea,eb_offset vs none,5,9,0.07421875,0.296875,0.66796875
+Narea,eb_offset vs mean_bias,1,9,0.12890625,0.38671875,0.90234375
+Narea,eb_offset vs mean_bias,3,9,0.203125,0.40625,1.0
+Narea,eb_offset vs spiking,10,9,0.734375,0.734375,1.0
+Vcmax25,eb_offset vs none,5,21,0.0141658782958984,0.0424976348876953,0.1841564178466792
+Vcmax25,eb_offset vs mean_bias,1,21,0.0018587112426757,0.0074348449707031,0.0297393798828112
+Vcmax25,eb_offset vs mean_bias,3,21,0.2156801223754882,0.4313602447509765,1.0
+Vcmax25,eb_offset vs spiking,10,21,0.5620746612548828,0.5620746612548828,1.0
