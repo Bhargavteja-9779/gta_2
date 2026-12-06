@@ -23,3 +23,10 @@
 [cnn] Narea seed 2 done
 [cnn] Vcmax25 seed 0 done
 [cnn] Vcmax25 seed 1 done
+[cnn] Vcmax25 seed 2 done
+== step cnn finished in 9163.7 s
+== step within finished in 2.2 s
+[external] LMA done
+[external] Nmass done
+[external] Narea done
+== step external finished in 4.8 s
